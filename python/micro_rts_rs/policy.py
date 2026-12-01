@@ -15,6 +15,29 @@ CHECKPOINT_PATH = "experiments/gym-microrts-static-files/agent_sota.pt"
 CHECKPOINT_SHA256 = "3a3510bfbe873fc260b74cbc588b092a46cab8f34a32509c48fbc8c2535fc7bd"
 
 
+def masked_probabilities(logits, factor_mask, mask_value):
+    if logits.shape != factor_mask.shape or logits.shape[-1] != MASK_WIDTH:
+        raise ValueError("logits and masks must have matching GridNet action shapes")
+    return tuple(
+        torch.where(allowed.bool(), group, mask_value).softmax(dim=-1)
+        for group, allowed in zip(logits.split(GROUPS, dim=-1), factor_mask.split(GROUPS, dim=-1))
+    )
+
+
+def sample_gridnet(logits, inputs, generator, mask_value):
+    if not torch.isfinite(logits).all():
+        raise ValueError("non-finite GridNet logits")
+    actions = np.zeros((len(inputs.source_mask), len(GROUPS)), dtype=np.int64)
+    active = inputs.source_mask.astype(bool)
+    if active.any():
+        mask = torch.as_tensor(inputs.factor_mask[active], dtype=torch.bool)
+        probabilities = masked_probabilities(logits[active], mask, mask_value)
+        actions[active] = torch.cat([
+            torch.multinomial(group, 1, generator=generator) for group in probabilities
+        ], dim=-1).numpy()
+    return actions
+
+
 class _ChannelsLast(nn.Module):
     def forward(self, cells):
         return cells.permute(0, 2, 3, 1)
@@ -67,25 +90,10 @@ class GridNetPolicy(nn.Module):
         return self.actor(self.encoder(board.float()))
 
     def masked_probabilities(self, logits, factor_mask):
-        if logits.shape != factor_mask.shape or logits.shape[-1] != MASK_WIDTH:
-            raise ValueError("logits and masks must have matching GridNet action shapes")
-        return tuple(
-            torch.where(allowed.bool(), group, self.mask_value).softmax(dim=-1)
-            for group, allowed in zip(logits.split(GROUPS, dim=-1), factor_mask.split(GROUPS, dim=-1))
-        )
+        return masked_probabilities(logits, factor_mask, self.mask_value)
 
     @torch.inference_mode()
     def choose(self, inputs, generator):
         board = torch.from_numpy(inputs.board).unsqueeze(0)
-        mask = torch.as_tensor(inputs.factor_mask, dtype=torch.bool)
         logits = self(board).reshape(-1, MASK_WIDTH)
-        if not torch.isfinite(logits).all():
-            raise ValueError("non-finite GridNet logits")
-        actions = np.zeros((len(inputs.source_mask), len(GROUPS)), dtype=np.int64)
-        active = inputs.source_mask.astype(bool)
-        if active.any():
-            probabilities = self.masked_probabilities(logits[active], mask[active])
-            actions[active] = torch.cat([
-                torch.multinomial(group, 1, generator=generator) for group in probabilities
-            ], dim=-1).numpy()
-        return actions
+        return sample_gridnet(logits, inputs, generator, self.mask_value)

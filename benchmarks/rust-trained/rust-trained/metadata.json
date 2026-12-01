@@ -1,0 +1,9 @@
+{
+  "team_name": "rust-trained",
+  "display_name": "Rust-trained policy",
+  "agent_class": "Agent",
+  "agent_file": "Agent.java",
+  "model_provider": "none",
+  "model_name": "native-spatial-policy",
+  "description": "Small spatial policy trained with the native Rust MicroRTS simulator; embedded weights and pure Java inference."
+}

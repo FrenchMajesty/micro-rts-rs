@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from .gridnet import (
-    CHANNELS, GROUPS, MASK_WIDTH, PLANES, GridNetInput,
+    CHANNELS, GROUPS, MASK_WIDTH, PLANES, GridNetInput, encode_gridnet,
     random_gridnet_actions, validate_gridnet_actions,
 )
 from .policy import JAVA_REVISION, PY_REVISION
@@ -23,6 +23,8 @@ from .policy import JAVA_REVISION, PY_REVISION
 MAP_8 = "maps/8x8/basesWorkers8x8A.xml"
 MAP_16 = "maps/16x16/basesWorkers16x16A.xml"
 REFERENCE_LIMIT = 2000
+TMA_REVISION = "7eee64e20deceaa19a65d06b7935a7c1ec7cffa6"
+JAVA_BOTS = {"mayari": "mayariBot.mayari", "tma": "ai.tma.TMA"}
 _HEADER = struct.Struct(">i?b")
 
 
@@ -46,7 +48,7 @@ def _java_executable(name):
 
 
 @contextmanager
-def reference_toolchain(checkout):
+def reference_toolchain(checkout, rai_source=None, *, java_bot=None, tma_source=None):
     checkout = Path(checkout).resolve()
     simulation = checkout / "gym_microrts/microrts"
     _require_revision(checkout, PY_REVISION)
@@ -56,27 +58,63 @@ def reference_toolchain(checkout):
         raise FileNotFoundError(f"{jar} is missing; run upstream build.sh with JDK 8")
     java = _java_executable("java")
     compiler = _java_executable("javac")
-    sys.path.insert(0, str(checkout))
+    sources = [str(Path(__file__).with_name("GridNetBridge.java"))]
+    main_class = "GridNetBridge"
+    compiler_flags = []
+    if rai_source is not None:
+        from .rai import RAI_REVISION, encode_paper_planes
+
+        _require_revision(rai_source, RAI_REVISION)
+        sources.extend([
+            str(Path(__file__).with_name("RaiGridNetBridge.java")),
+            str(Path(rai_source) / "rl_algo_impls/microrts/java/src/ai/rai/GameStateWrapper.java"),
+        ])
+        main_class = "RaiGridNetBridge"
+        compiler_flags = ["--release", "11"]
+
+        def encode(_layout, raw):
+            return encode_paper_planes(raw)
+    else:
+        sys.path.insert(0, str(checkout))
     try:
-        from gym_microrts.envs.vec_env import MicroRTSGridModeVecEnv
+        if rai_source is None:
+            from gym_microrts.envs.vec_env import MicroRTSGridModeVecEnv
+
+            encode = MicroRTSGridModeVecEnv._encode_obs
 
         with TemporaryDirectory(prefix="relay-microrts-") as classes:
+            jars = [str(jar)]
+            if java_bot == "mayari":
+                jars.append(str(simulation / "lib/bots/mayariBot.jar"))
+            elif java_bot == "tma":
+                _require_revision(tma_source, TMA_REVISION)
+                tma = Path(tma_source) / "tma"
+                # Upstream identifies the older strategy package as obsolete.
+                # Drop its unused wildcard import from the temporary build only.
+                source = (tma / "TMA.java").read_text(encoding="utf-8")
+                entry = Path(classes) / "TMA.java"
+                entry.write_text(source.replace("import ai.tma.strategies.*;\n", ""), encoding="utf-8")
+                sources.extend([str(entry), *map(str, sorted((tma / "strategiesV2").glob("*.java")))])
+                compiler_flags = ["--release", "17"]
             subprocess.run([
-                compiler, "-cp", str(jar), "-d", classes,
-                str(Path(__file__).with_name("GridNetBridge.java")),
+                compiler, *compiler_flags, "-cp", os.pathsep.join(jars), "-d", classes, *sources,
             ], check=True)
-            command = [java, "-Djava.awt.headless=true", "-cp", os.pathsep.join((classes, str(jar))), "GridNetBridge"]
-            yield simulation, command, MicroRTSGridModeVecEnv._encode_obs
+            command = [java, "-Djava.awt.headless=true", "-cp", os.pathsep.join([classes, *jars]), main_class]
+            yield simulation, command, encode
     finally:
-        sys.path.remove(str(checkout))
+        if rai_source is None:
+            sys.path.remove(str(checkout))
 
 
 class ReferenceMatch:
-    def __init__(self, process, log, board_size, encode):
+    def __init__(self, process, log, board_size, encode, rai_seat=None, java_bot=None, *, core=None):
         self.process = process
         self.log = log
         self.size = board_size
         self.encode = encode
+        self.rai_seat = rai_seat
+        self.java_bot = java_bot
+        self.core = core
         self.layout = SimpleNamespace(
             height=board_size,
             width=board_size,
@@ -85,62 +123,136 @@ class ReferenceMatch:
             num_planes_prefix_sum=np.cumsum([0, *PLANES]),
         )
         self.inputs = None
+        self.raw_views = None
+        self.status = None
 
     def _failure(self):
         self.log.seek(0)
         diagnostic = self.log.read().decode(errors="replace").strip()
         return RuntimeError(f"Java reference process stopped (exit {self.process.poll()})\n{diagnostic}".rstrip())
 
-    def _exchange(self, payload):
+    def _send(self, payload):
         try:
             self.process.stdin.write(payload)
             self.process.stdin.flush()
         except BrokenPipeError as error:
             raise self._failure() from error
+
+    def _read_exact(self, size):
+        response = self.process.stdout.read(size)
+        if len(response) != size:
+            raise self._failure()
+        return response
+
+    def _exchange(self, payload):
+        self._send(payload)
         cells = self.size ** 2
         plane_bytes = cells * len(PLANES) * 4
         mask_bytes = cells * (1 + MASK_WIDTH)
         size = _HEADER.size + 2 * (plane_bytes + mask_bytes)
-        response = self.process.stdout.read(size)
-        if len(response) != size:
-            raise self._failure()
+        response = self._read_exact(size)
         tick, terminal, winner = _HEADER.unpack_from(response)
-        inputs = []
+        views = []
         offset = _HEADER.size
         for _ in range(2):
             raw = np.frombuffer(response, dtype=">i4", count=cells * len(PLANES), offset=offset)
-            board = self.encode(self.layout, raw.reshape(len(PLANES), self.size, self.size))
-            mask = np.frombuffer(response, dtype=np.uint8, count=mask_bytes, offset=offset + plane_bytes)
-            mask = mask.astype(bool).reshape(cells, 1 + MASK_WIDTH)
-            inputs.append(GridNetInput(board, mask[:, 0], mask[:, 1:]))
+            views.append((raw, response[offset + plane_bytes:offset + plane_bytes + mask_bytes]))
             offset += plane_bytes + mask_bytes
+        return self._frame(tick, terminal, winner, views)
+
+    def _frame(self, tick, terminal, winner, views):
+        inputs = []
+        raw_views = []
+        for seat, (planes, mask_bytes) in enumerate(views):
+            raw = np.asarray(planes, dtype=np.int32).reshape(len(PLANES), self.size, self.size)
+            if self.rai_seat is not None and self.rai_seat != seat:
+                board = encode_gridnet(raw)
+            else:
+                board = self.encode(self.layout, raw)
+            mask = np.frombuffer(mask_bytes, dtype=np.uint8).reshape(-1, 1 + MASK_WIDTH)
+            allowed = mask.astype(bool)
+            inputs.append(GridNetInput(board, allowed[:, 0], allowed[:, 1:]))
+            raw_views.append((raw, mask))
         self.inputs = tuple(inputs)
+        self.raw_views = tuple(raw_views)
+        self.status = (tick, terminal, winner)
         return self.inputs, tick, terminal, winner
 
     def reset(self):
+        if self.core is not None:
+            return self._frame(*self.core.reset())[0]
         return self._exchange(b"r")[0]
+
+    def snapshot(self):
+        """Return the original Java state snapshot at the current tick."""
+        if self.inputs is None:
+            raise ValueError("reset the match before reading its state")
+        if self.core is not None:
+            return self.core.snapshot()
+        self._send(b"j")
+        length, = struct.unpack(">I", self._read_exact(4))
+        if length > 4 * 1024 * 1024:
+            raise ValueError("invalid Java snapshot length")
+        return self._read_exact(length)
 
     def step(self, actions):
         if self.inputs is None or len(actions) != 2:
             raise ValueError("reset before stepping and provide both players' orders")
-        parts = [b"s"]
-        for rows, inputs in zip(actions, self.inputs):
+        if self.status[1]:
+            raise ValueError("reset the match before stepping")
+        joint_orders = []
+        for seat, (rows, inputs) in enumerate(zip(actions, self.inputs)):
+            if self.java_bot is not None and seat != self.rai_seat:
+                if rows is not None:
+                    raise ValueError("the Java bot chooses its own orders")
+                joint_orders.append(np.empty((0, 8), dtype=">i4"))
+                continue
             validate_gridnet_actions(rows, inputs)
             active = np.flatnonzero(inputs.source_mask)
             orders = np.column_stack((active, rows[active])).astype(">i4")
-            parts.extend((struct.pack(">i", len(active)), orders.tobytes()))
+            joint_orders.append(orders)
+        if self.core is not None:
+            return self._frame(*self.core.step([orders.tolist() for orders in joint_orders]))
+        parts = [b"s"]
+        for orders in joint_orders:
+            parts.extend((struct.pack(">i", len(orders)), orders.tobytes()))
         return self._exchange(b"".join(parts))
 
 
 @contextmanager
-def open_match(toolchain, map_path, board_size):
+def open_match(toolchain, map_path, board_size, *, rai_seat=None, java_bot=None, client="python"):
+    if client not in ("python", "rust"):
+        raise ValueError(f"unknown Java reference client {client}")
     simulation, command, encode = toolchain
+    args = [*command, str(simulation / map_path)]
+    if rai_seat is not None:
+        args.append(str(rai_seat))
+    if java_bot is not None:
+        if rai_seat not in (0, 1):
+            raise ValueError("a Java bot match requires one RAISocketAI seat")
+        args.append(JAVA_BOTS[java_bot])
+    if client == "rust":
+        from ._native import CoreJavaMatch
+
+        with TemporaryDirectory(prefix="relay-java-log-") as logs:
+            log_file = Path(logs) / "stderr.log"
+            core = CoreJavaMatch(args, simulation, board_size, board_size, log_file)
+            try:
+                yield ReferenceMatch(None, None, board_size, encode, rai_seat, java_bot, core=core)
+            except OSError as error:
+                diagnostic = log_file.read_text(encoding="utf-8", errors="replace").strip()
+                if diagnostic:
+                    raise OSError(f"{error}\n{diagnostic}") from error
+                raise
+            finally:
+                core.close()
+        return
     with TemporaryFile() as log, subprocess.Popen(
-        [*command, str(simulation / map_path)],
+        args,
         cwd=simulation, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log,
     ) as process:
         try:
-            yield ReferenceMatch(process, log, board_size, encode)
+            yield ReferenceMatch(process, log, board_size, encode, rai_seat, java_bot)
         finally:
             try:
                 process.stdin.close()

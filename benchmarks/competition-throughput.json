@@ -1,0 +1,30 @@
+{
+  "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+  "machine": "macOS-26.5-arm64-arm-64bit",
+  "trace": {
+    "opponent": "WorkerRush self-play",
+    "ticks": 1365,
+    "repeats": 1000,
+    "sha256": "15283ff0fd2781ed229797f599a828697a62e478ab3af79bf91b7823e74b4fda"
+  },
+  "measurement": "median of 3; both replay predecoded commands, issueSafe, cycle and per-match clone; excludes policy, masks, observations and IPC; Java warmed for 100 repetitions",
+  "samples": [
+    {
+      "rust_seconds": 0.242548875,
+      "java_seconds": 0.5790825000000001
+    },
+    {
+      "rust_seconds": 0.237693375,
+      "java_seconds": 0.409927166
+    },
+    {
+      "rust_seconds": 0.241821458,
+      "java_seconds": 0.40394100000000005
+    }
+  ],
+  "rust_ticks_per_second": 5644660.367567547,
+  "java_ticks_per_second": 3329859.8219762775,
+  "simulator_speedup": 1.6951645622780094,
+  "python_raw_views_and_json_actions_ticks_per_second": 184517.26623605113,
+  "python_two_seat_policy_ticks_per_second": 3509.2088365963996
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "name": "mutual_lethal",
+    "view": "gridnet",
+    "compared_ticks": 5
+  },
+  {
+    "name": "contested_move",
+    "view": "gridnet",
+    "compared_ticks": 12
+  },
+  {
+    "name": "spawn_move_conflict",
+    "view": "gridnet",
+    "compared_ticks": 55
+  },
+  {
+    "name": "harvest_last_resource",
+    "view": "gridnet",
+    "compared_ticks": 22
+  },
+  {
+    "name": "production_budget",
+    "view": "gridnet",
+    "compared_ticks": 52
+  },
+  {
+    "name": "killed_producer_still_completes",
+    "view": "gridnet",
+    "compared_ticks": 2
+  },
+  {
+    "name": "attack_hits_vacated_cell",
+    "view": "gridnet",
+    "compared_ticks": 2
+  },
+  {
+    "name": "attack_before_move",
+    "view": "gridnet",
+    "compared_ticks": 1
+  },
+  {
+    "name": "ranged_euclidean",
+    "view": "gridnet",
+    "compared_ticks": 6
+  },
+  {
+    "name": "illegal_move_duration",
+    "view": "gridnet",
+    "compared_ticks": 11
+  },
+  {
+    "name": "illegal_base_attack_duration",
+    "view": "gridnet",
+    "compared_ticks": 11
+  },
+  {
+    "name": "illegal_base_harvest_duration",
+    "view": "gridnet",
+    "compared_ticks": 11
+  },
+  {
+    "name": "reserved_cost_and_destination",
+    "view": "gridnet",
+    "compared_ticks": 52
+  },
+  {
+    "name": "move_away_attack_eta_4",
+    "view": "gridnet",
+    "compared_ticks": 6
+  },
+  {
+    "name": "move_away_attack_eta_5",
+    "view": "gridnet",
+    "compared_ticks": 6
+  },
+  {
+    "name": "return_cargo",
+    "view": "gridnet",
+    "compared_ticks": 12
+  },
+  {
+    "name": "rai_byte_projection",
+    "view": "gridnet",
+    "compared_ticks": 2
+  },
+  {
+    "name": "rectangular_walls",
+    "view": "gridnet",
+    "compared_ticks": 12
+  },
+  {
+    "name": "produce_Base",
+    "view": "gridnet",
+    "compared_ticks": 201
+  },
+  {
+    "name": "produce_Barracks",
+    "view": "gridnet",
+    "compared_ticks": 101
+  },
+  {
+    "name": "produce_Heavy",
+    "view": "gridnet",
+    "compared_ticks": 121
+  },
+  {
+    "name": "produce_Light",
+    "view": "gridnet",
+    "compared_ticks": 81
+  },
+  {
+    "name": "produce_Ranged",
+    "view": "gridnet",
+    "compared_ticks": 101
+  },
+  {
+    "name": "mutual_lethal",
+    "view": "rai",
+    "compared_ticks": 5
+  },
+  {
+    "name": "contested_move",
+    "view": "rai",
+    "compared_ticks": 12
+  },
+  {
+    "name": "spawn_move_conflict",
+    "view": "rai",
+    "compared_ticks": 55
+  },
+  {
+    "name": "harvest_last_resource",
+    "view": "rai",
+    "compared_ticks": 22
+  },
+  {
+    "name": "production_budget",
+    "view": "rai",
+    "compared_ticks": 52
+  },
+  {
+    "name": "killed_producer_still_completes",
+    "view": "rai",
+    "compared_ticks": 2
+  },
+  {
+    "name": "attack_hits_vacated_cell",
+    "view": "rai",
+    "compared_ticks": 2
+  },
+  {
+    "name": "attack_before_move",
+    "view": "rai",
+    "compared_ticks": 1
+  },
+  {
+    "name": "ranged_euclidean",
+    "view": "rai",
+    "compared_ticks": 6
+  },
+  {
+    "name": "illegal_move_duration",
+    "view": "rai",
+    "compared_ticks": 11
+  },
+  {
+    "name": "illegal_base_attack_duration",
+    "view": "rai",
+    "compared_ticks": 11
+  },
+  {
+    "name": "illegal_base_harvest_duration",
+    "view": "rai",
+    "compared_ticks": 11
+  },
+  {
+    "name": "reserved_cost_and_destination",
+    "view": "rai",
+    "compared_ticks": 52
+  },
+  {
+    "name": "move_away_attack_eta_4",
+    "view": "rai",
+    "compared_ticks": 6
+  },
+  {
+    "name": "move_away_attack_eta_5",
+    "view": "rai",
+    "compared_ticks": 6
+  },
+  {
+    "name": "return_cargo",
+    "view": "rai",
+    "compared_ticks": 12
+  },
+  {
+    "name": "rai_byte_projection",
+    "view": "rai",
+    "compared_ticks": 2
+  },
+  {
+    "name": "rectangular_walls",
+    "view": "rai",
+    "compared_ticks": 12
+  },
+  {
+    "name": "produce_Base",
+    "view": "rai",
+    "compared_ticks": 201
+  },
+  {
+    "name": "produce_Barracks",
+    "view": "rai",
+    "compared_ticks": 101
+  },
+  {
+    "name": "produce_Heavy",
+    "view": "rai",
+    "compared_ticks": 121
+  },
+  {
+    "name": "produce_Light",
+    "view": "rai",
+    "compared_ticks": 81
+  },
+  {
+    "name": "produce_Ranged",
+    "view": "rai",
+    "compared_ticks": 101
+  }
+]

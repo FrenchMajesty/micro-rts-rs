@@ -1,6 +1,6 @@
 [workspace]
-members = ["crates/sim", "crates/python"]
-default-members = ["crates/sim"]
+members = ["crates/sim", "crates/python", "crates/reference", "crates/microrts"]
+default-members = ["crates/microrts"]
 resolver = "3"
 
 [workspace.package]

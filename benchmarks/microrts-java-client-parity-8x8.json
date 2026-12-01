@@ -1,0 +1,149 @@
+{
+  "policy": "raisocketai",
+  "checkpoint_sha256": "20b7c8520b8532d469a585a8c390edb096fc1d63a4379570c7518302adc967e9",
+  "opponent": "random",
+  "client_parity": {
+    "status": "passed",
+    "map": "maps/8x8/basesWorkers8x8A.xml",
+    "frames_checked": 4830,
+    "shared_order_replays": [
+      {
+        "seed": 7,
+        "policy_seat": null,
+        "ticks": 512,
+        "frames_checked": 513,
+        "winner": null,
+        "truncated": true,
+        "state_trace_sha256": "4dbb0959bfbdd78e0bcb03463f4cf49bb597eb05cb6ead5e6e5a267d909039dc"
+      },
+      {
+        "seed": 11,
+        "policy_seat": null,
+        "ticks": 512,
+        "frames_checked": 513,
+        "winner": null,
+        "truncated": true,
+        "state_trace_sha256": "d07d20e51b4825372e0d320cce00d75fc5f5ea9c37db3588f4c6415521b152f9"
+      },
+      {
+        "seed": 23,
+        "policy_seat": null,
+        "ticks": 512,
+        "frames_checked": 513,
+        "winner": null,
+        "truncated": true,
+        "state_trace_sha256": "a7c6785c4a8458b28b7650fc8d8b1a5754543c13a3b648eda3c54de207fba867"
+      },
+      {
+        "seed": 42,
+        "policy_seat": null,
+        "ticks": 512,
+        "frames_checked": 513,
+        "winner": null,
+        "truncated": true,
+        "state_trace_sha256": "980f9725c4f68003cf117fdda7b08a4189a7b31c1f739bb1c890a0c8fb4bddcb"
+      },
+      {
+        "seed": 57,
+        "policy_seat": null,
+        "ticks": 512,
+        "frames_checked": 513,
+        "winner": null,
+        "truncated": true,
+        "state_trace_sha256": "5fc698eed47a2d5f84a312b7bb9f60316fd7b54c5c69de8ac07279fc1a5e98db"
+      }
+    ],
+    "independent_policy_matches": [
+      {
+        "seed": 7,
+        "policy_seat": 0,
+        "ticks": 290,
+        "frames_checked": 291,
+        "winner": 0,
+        "truncated": false,
+        "state_trace_sha256": "e9c651ea3921927a4db05e137f1e1fb60a7d7d88c1b48d25a3e79c621868b12a"
+      },
+      {
+        "seed": 7,
+        "policy_seat": 1,
+        "ticks": 175,
+        "frames_checked": 176,
+        "winner": 1,
+        "truncated": false,
+        "state_trace_sha256": "b84f9c3397ccfef3b4b37082e5952afa58d7b73fb266b91079b39757c36a2904"
+      },
+      {
+        "seed": 11,
+        "policy_seat": 0,
+        "ticks": 234,
+        "frames_checked": 235,
+        "winner": 0,
+        "truncated": false,
+        "state_trace_sha256": "b70ac9d07a5ace894b7e0ba3e509cc27d4ec90478fb8375fd6f60f19ee8128ab"
+      },
+      {
+        "seed": 11,
+        "policy_seat": 1,
+        "ticks": 175,
+        "frames_checked": 176,
+        "winner": 1,
+        "truncated": false,
+        "state_trace_sha256": "01c431fd80cbedb767a0358bf347274222f8109ca96d27e1a09732769dfdf9be"
+      },
+      {
+        "seed": 23,
+        "policy_seat": 0,
+        "ticks": 185,
+        "frames_checked": 186,
+        "winner": 0,
+        "truncated": false,
+        "state_trace_sha256": "59353d9afcdb64c4d80bd236e7c103119ecbd2086c14e0b41d2b8fbd3f7af806"
+      },
+      {
+        "seed": 23,
+        "policy_seat": 1,
+        "ticks": 370,
+        "frames_checked": 371,
+        "winner": 1,
+        "truncated": false,
+        "state_trace_sha256": "bb172d81b081706a91e55797df74d54613ecfdf7d8f1e12399c8f433cdbf46c1"
+      },
+      {
+        "seed": 42,
+        "policy_seat": 0,
+        "ticks": 185,
+        "frames_checked": 186,
+        "winner": 0,
+        "truncated": false,
+        "state_trace_sha256": "5856a06f22715e53cf2df56a3cd353170de834582d2d43d6c8a942b4dfcac2f0"
+      },
+      {
+        "seed": 42,
+        "policy_seat": 1,
+        "ticks": 206,
+        "frames_checked": 207,
+        "winner": 1,
+        "truncated": false,
+        "state_trace_sha256": "e07f31da058bc79e66943e9b12752d259f7c9e54560d59440e4519156bd7afa9"
+      },
+      {
+        "seed": 57,
+        "policy_seat": 0,
+        "ticks": 215,
+        "frames_checked": 216,
+        "winner": 0,
+        "truncated": false,
+        "state_trace_sha256": "9d39558186c0f85bf42c942965f4a989a9fdd45d405a06ba3a13be4e4f7f81f6"
+      },
+      {
+        "seed": 57,
+        "policy_seat": 1,
+        "ticks": 220,
+        "frames_checked": 221,
+        "winner": 1,
+        "truncated": false,
+        "state_trace_sha256": "2c0acef03b3f866b9f1f87d754d1eb3b659ad944fdc6cc9c5ccea721d8567dbc"
+      }
+    ]
+  }
+}
