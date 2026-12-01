@@ -1,0 +1,25 @@
+{
+  "seed": 7,
+  "ticks": 6000,
+  "seconds": 7.632945332967211,
+  "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+  "simulator": "Rust native; no JVM",
+  "algorithm": "two-seat policy gradient, gamma .99, Adam 3e-4, material shaping .01 plus sparse terminal reward",
+  "trainable_parameters": 5518,
+  "active_unit_decisions_by_seat": [
+    9383,
+    10590
+  ],
+  "episode_lengths": [
+    807,
+    857,
+    762,
+    619,
+    919,
+    905
+  ],
+  "updates": 97,
+  "finite_losses": true,
+  "weight_absolute_change": 6.30576379224658,
+  "checkpoint_sha256": "7cbf494d6df94084ac19c38ba811732babffb1e712af8e0525043d462e850924"
+}

@@ -1,0 +1,386 @@
+{
+  "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+  "oracle_build_fingerprint": "5655a692478d34395bd5",
+  "utt_version": 2,
+  "conflict_policy": 1,
+  "comparison": "independent Rust simulator versus organizer Java engine",
+  "fixtures": [
+    {
+      "name": "mutual_lethal",
+      "view": "gridnet",
+      "compared_ticks": 5
+    },
+    {
+      "name": "contested_move",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "spawn_move_conflict",
+      "view": "gridnet",
+      "compared_ticks": 55
+    },
+    {
+      "name": "harvest_last_resource",
+      "view": "gridnet",
+      "compared_ticks": 22
+    },
+    {
+      "name": "production_budget",
+      "view": "gridnet",
+      "compared_ticks": 52
+    },
+    {
+      "name": "killed_producer_still_completes",
+      "view": "gridnet",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_hits_vacated_cell",
+      "view": "gridnet",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_before_move",
+      "view": "gridnet",
+      "compared_ticks": 1
+    },
+    {
+      "name": "ranged_euclidean",
+      "view": "gridnet",
+      "compared_ticks": 6
+    },
+    {
+      "name": "illegal_move_duration",
+      "view": "gridnet",
+      "compared_ticks": 11
+    },
+    {
+      "name": "edge_left_move_reservation",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "edge_right_move_reservation",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "edge_left_produce_reservation",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "edge_right_produce_reservation",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "unaffordable_production_wait_duration",
+      "view": "gridnet",
+      "compared_ticks": 201
+    },
+    {
+      "name": "unaffordable_production_filters_following_move",
+      "view": "gridnet",
+      "compared_ticks": 201
+    },
+    {
+      "name": "illegal_base_attack_duration",
+      "view": "gridnet",
+      "compared_ticks": 11
+    },
+    {
+      "name": "illegal_base_harvest_duration",
+      "view": "gridnet",
+      "compared_ticks": 11
+    },
+    {
+      "name": "reserved_cost_and_destination",
+      "view": "gridnet",
+      "compared_ticks": 52
+    },
+    {
+      "name": "move_away_attack_eta_4",
+      "view": "gridnet",
+      "compared_ticks": 6
+    },
+    {
+      "name": "move_away_attack_eta_5",
+      "view": "gridnet",
+      "compared_ticks": 6
+    },
+    {
+      "name": "return_cargo",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "rai_byte_projection",
+      "view": "gridnet",
+      "compared_ticks": 2
+    },
+    {
+      "name": "rectangular_walls",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "produce_Base",
+      "view": "gridnet",
+      "compared_ticks": 201
+    },
+    {
+      "name": "produce_Barracks",
+      "view": "gridnet",
+      "compared_ticks": 101
+    },
+    {
+      "name": "produce_Heavy",
+      "view": "gridnet",
+      "compared_ticks": 121
+    },
+    {
+      "name": "produce_Light",
+      "view": "gridnet",
+      "compared_ticks": 81
+    },
+    {
+      "name": "produce_Ranged",
+      "view": "gridnet",
+      "compared_ticks": 101
+    },
+    {
+      "name": "mutual_lethal",
+      "view": "rai",
+      "compared_ticks": 5
+    },
+    {
+      "name": "contested_move",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "spawn_move_conflict",
+      "view": "rai",
+      "compared_ticks": 55
+    },
+    {
+      "name": "harvest_last_resource",
+      "view": "rai",
+      "compared_ticks": 22
+    },
+    {
+      "name": "production_budget",
+      "view": "rai",
+      "compared_ticks": 52
+    },
+    {
+      "name": "killed_producer_still_completes",
+      "view": "rai",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_hits_vacated_cell",
+      "view": "rai",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_before_move",
+      "view": "rai",
+      "compared_ticks": 1
+    },
+    {
+      "name": "ranged_euclidean",
+      "view": "rai",
+      "compared_ticks": 6
+    },
+    {
+      "name": "illegal_move_duration",
+      "view": "rai",
+      "compared_ticks": 11
+    },
+    {
+      "name": "edge_left_move_reservation",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "edge_right_move_reservation",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "edge_left_produce_reservation",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "edge_right_produce_reservation",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "unaffordable_production_wait_duration",
+      "view": "rai",
+      "compared_ticks": 201
+    },
+    {
+      "name": "unaffordable_production_filters_following_move",
+      "view": "rai",
+      "compared_ticks": 201
+    },
+    {
+      "name": "illegal_base_attack_duration",
+      "view": "rai",
+      "compared_ticks": 11
+    },
+    {
+      "name": "illegal_base_harvest_duration",
+      "view": "rai",
+      "compared_ticks": 11
+    },
+    {
+      "name": "reserved_cost_and_destination",
+      "view": "rai",
+      "compared_ticks": 52
+    },
+    {
+      "name": "move_away_attack_eta_4",
+      "view": "rai",
+      "compared_ticks": 6
+    },
+    {
+      "name": "move_away_attack_eta_5",
+      "view": "rai",
+      "compared_ticks": 6
+    },
+    {
+      "name": "return_cargo",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "rai_byte_projection",
+      "view": "rai",
+      "compared_ticks": 2
+    },
+    {
+      "name": "rectangular_walls",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "produce_Base",
+      "view": "rai",
+      "compared_ticks": 201
+    },
+    {
+      "name": "produce_Barracks",
+      "view": "rai",
+      "compared_ticks": 101
+    },
+    {
+      "name": "produce_Heavy",
+      "view": "rai",
+      "compared_ticks": 121
+    },
+    {
+      "name": "produce_Light",
+      "view": "rai",
+      "compared_ticks": 81
+    },
+    {
+      "name": "produce_Ranged",
+      "view": "rai",
+      "compared_ticks": 101
+    }
+  ],
+  "cases": [
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 870,
+      "terminal": true,
+      "winner": 1,
+      "state_digest": "387cd921ec5386b8de2266a2af1a13c950da5d59495b226d015ab1d51b7cffb8"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "479f258ba641d975c3f20e4149c178fb16c072c9da961c396fc97a466bb9947c"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "47a1272e295ae84f0cd5e9ff5d6d295841b09b76c853471d3cce163e4dad3907"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "dcbe97764acaf07020a33444766ceae1f32b1420e1d167dfa35f2802c8cb58b1"
+    },
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "e5e523e4854709a5cb13a0d9c4a37c292dee3d23253b779772463fcb9d4b82de"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "c4a919a8b15d5a01e13463c51d5997f9c5a074d7e7590a92482f61b9a9dc7c0c"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "24f56b499a4fbbb55fd4db7e19077944700c3870e0df065bfc8084ceeb358fd7"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "0eafdabfe7aec0f3637b69872b334e74358708dce62c19102e629a9fd082ad9d"
+    }
+  ],
+  "native_source_sha256": "ddec2ee27d43894635e6c7a59611b3ee092b866865c472db308b291fe09c5ed3",
+  "reviewed_head_sha": "af0ff73b51851f69d8b117100ae1a6644e45e65f",
+  "review_comments": [
+    "https://github.com/FrenchMajesty/micro-rts-rs/pull/1#discussion_r4759762760",
+    "https://github.com/FrenchMajesty/micro-rts-rs/pull/1#discussion_r4759762769",
+    "https://github.com/FrenchMajesty/micro-rts-rs/pull/1#discussion_r4759762777"
+  ],
+  "rust_only_replay_verification": {
+    "matches": 40,
+    "ticks": 32694,
+    "all_state_hashes_matched": true,
+    "java_process_required": false
+  }
+}

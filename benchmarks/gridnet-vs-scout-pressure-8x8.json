@@ -1,0 +1,156 @@
+{
+  "policy": "gridnet",
+  "checkpoint_sha256": "3a3510bfbe873fc260b74cbc588b092a46cab8f34a32509c48fbc8c2535fc7bd",
+  "opponent": "scout-pressure",
+  "native": {
+    "tick_limit": 512,
+    "wins": 0,
+    "losses": 20,
+    "draws": 0,
+    "truncated": 0,
+    "mean_ticks": 102.45,
+    "joint_ticks_per_second": 1831.6,
+    "matches": [
+      {
+        "seed": 7,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 7,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 84,
+        "truncated": false
+      },
+      {
+        "seed": 11,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 11,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 81,
+        "truncated": false
+      },
+      {
+        "seed": 23,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 23,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 86,
+        "truncated": false
+      },
+      {
+        "seed": 42,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 42,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 81,
+        "truncated": false
+      },
+      {
+        "seed": 57,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 57,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 81,
+        "truncated": false
+      },
+      {
+        "seed": 71,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 71,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 100,
+        "truncated": false
+      },
+      {
+        "seed": 89,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 89,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 85,
+        "truncated": false
+      },
+      {
+        "seed": 101,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 101,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 87,
+        "truncated": false
+      },
+      {
+        "seed": 131,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 131,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 85,
+        "truncated": false
+      },
+      {
+        "seed": 157,
+        "policy_seat": 0,
+        "outcome": "loss",
+        "ticks": 118,
+        "truncated": false
+      },
+      {
+        "seed": 157,
+        "policy_seat": 1,
+        "outcome": "loss",
+        "ticks": 99,
+        "truncated": false
+      }
+    ]
+  }
+}

@@ -9,6 +9,8 @@ name = "_native"
 crate-type = ["cdylib"]
 
 [dependencies]
+micro-rts-reference = { path = "../reference" }
 micro-rts-sim = { path = "../sim" }
+micro-rts-engine = { path = "../microrts" }
 pyo3 = { version = "0.27", features = ["abi3-py39"] }
 serde_json = "1"

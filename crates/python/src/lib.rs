@@ -1,14 +1,20 @@
+use micro_rts_reference::{Frame, JavaMatch, Order};
 use micro_rts_sim::{
     ACTIONS, BOARD_FEATURES, CELLS, Game, JointOrders, MAX_TICKS, Player, Replay, Status,
     Visibility, WIDTH,
 };
-use pyo3::exceptions::{PyIndexError, PyValueError};
+use pyo3::exceptions::{PyIndexError, PyOSError, PyValueError};
 use pyo3::prelude::*;
+use std::fs::File;
+use std::path::PathBuf;
+use std::process::Command;
+mod microrts;
 
 type RawObservation = (Vec<i32>, [i32; 2], u16, Vec<u8>, Vec<u8>);
 type RawViews = [RawObservation; 2];
 type RawStep = (RawViews, [i8; 2], bool, bool);
 type Choices = [[u8; CELLS]; 2];
+type JavaFrame = (i32, bool, i16, [(Vec<i32>, Vec<u8>); 2]);
 
 fn visibility(fog: bool) -> Visibility {
     if fog {
@@ -177,10 +183,87 @@ fn verify_replay(document: &str) -> PyResult<(u16, String)> {
     Ok((game.tick(), game.state_hash()))
 }
 
+#[pyclass(module = "micro_rts_rs._native")]
+struct CoreJavaMatch(Option<JavaMatch>);
+
+impl CoreJavaMatch {
+    fn running(&mut self) -> PyResult<&mut JavaMatch> {
+        self.0
+            .as_mut()
+            .ok_or_else(|| value_error("Java reference match is closed"))
+    }
+}
+
+fn java_frame(frame: Frame) -> JavaFrame {
+    (
+        frame.tick,
+        frame.terminal,
+        frame.winner.map_or(-1, i16::from),
+        frame.views.map(|view| (view.planes, view.mask)),
+    )
+}
+
+fn java_error(error: std::io::Error) -> PyErr {
+    if error.kind() == std::io::ErrorKind::InvalidInput {
+        return value_error(error);
+    }
+    PyOSError::new_err(format!("Java reference bridge: {error}"))
+}
+
+#[pymethods]
+impl CoreJavaMatch {
+    #[new]
+    fn new(
+        args: Vec<String>,
+        directory: PathBuf,
+        width: usize,
+        height: usize,
+        log_file: PathBuf,
+    ) -> PyResult<Self> {
+        let (program, params) = args
+            .split_first()
+            .ok_or_else(|| value_error("missing Java command"))?;
+        let mut command = Command::new(program);
+        command
+            .current_dir(directory)
+            .args(params)
+            .stderr(File::create(log_file).map_err(java_error)?);
+        JavaMatch::spawn(command, width, height)
+            .map(|game| Self(Some(game)))
+            .map_err(java_error)
+    }
+
+    fn reset(&mut self, py: Python<'_>) -> PyResult<JavaFrame> {
+        let game = self.running()?;
+        py.detach(|| game.reset().map(java_frame).map_err(java_error))
+    }
+
+    fn step(&mut self, py: Python<'_>, orders: [Vec<Order>; 2]) -> PyResult<JavaFrame> {
+        let game = self.running()?;
+        py.detach(|| {
+            game.step([&orders[0], &orders[1]])
+                .map(java_frame)
+                .map_err(java_error)
+        })
+    }
+
+    fn snapshot(&mut self, py: Python<'_>) -> PyResult<Vec<u8>> {
+        let game = self.running()?;
+        py.detach(|| game.snapshot().map_err(java_error))
+    }
+
+    fn close(&mut self, py: Python<'_>) {
+        let game = self.0.take();
+        py.detach(|| drop(game));
+    }
+}
+
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    microrts::register(module)?;
     module.add_class::<CoreMatch>()?;
     module.add_class::<CoreBatch>()?;
+    module.add_class::<CoreJavaMatch>()?;
     module.add_function(wrap_pyfunction!(verify_replay, module)?)?;
     module.add("WIDTH", WIDTH)?;
     module.add("CELLS", CELLS)?;

@@ -1,0 +1,104 @@
+{
+  "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+  "utt_version": 2,
+  "checkpoint_sha256": "20b7c8520b8532d469a585a8c390edb096fc1d63a4379570c7518302adc967e9",
+  "experiment": "same frozen RAI policy on native Rust and organizer Java; shared opponent orders",
+  "matches": [
+    {
+      "opponent": "random",
+      "seed": 0,
+      "policy_seat": 0,
+      "ticks": 212,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "ffd1a8f59dc3bfd2deab4b078a06efdb40505fd80358dc48c7982e5337bf7e26",
+      "policy_inference_seconds": 0.2276157479500398
+    },
+    {
+      "opponent": "random",
+      "seed": 0,
+      "policy_seat": 1,
+      "ticks": 200,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "a63162371584bcfb3857c023a650e3e22daac13417f15bd84c344c29eb3af764",
+      "policy_inference_seconds": 0.15527370484778658
+    },
+    {
+      "opponent": "worker",
+      "seed": 0,
+      "policy_seat": 0,
+      "ticks": 340,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "6e5b1eae752ca52cb19e828fc77aa77a73d283705ef19d740e438349b45fd652",
+      "policy_inference_seconds": 0.3654328800039366
+    },
+    {
+      "opponent": "worker",
+      "seed": 0,
+      "policy_seat": 1,
+      "ticks": 335,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "5830070f72c000aba502a2b0505e0abd914d92eae5200ade0d11dd2989d6302d",
+      "policy_inference_seconds": 0.5199812131468207
+    },
+    {
+      "opponent": "light",
+      "seed": 0,
+      "policy_seat": 0,
+      "ticks": 195,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "ac4624ffea0812440c4b9abbd43254f83a120b4af74fb85b89f073eb973b839a",
+      "policy_inference_seconds": 0.1778314072289504
+    },
+    {
+      "opponent": "light",
+      "seed": 0,
+      "policy_seat": 1,
+      "ticks": 221,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "19d4392455e398ea6cf40dad4d7cc61ded34965764fedd11843a3a79a70e587e",
+      "policy_inference_seconds": 0.2325723760877736
+    },
+    {
+      "opponent": "heavy",
+      "seed": 0,
+      "policy_seat": 0,
+      "ticks": 195,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "ac4624ffea0812440c4b9abbd43254f83a120b4af74fb85b89f073eb973b839a",
+      "policy_inference_seconds": 0.2199243727955036
+    },
+    {
+      "opponent": "heavy",
+      "seed": 0,
+      "policy_seat": 1,
+      "ticks": 221,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "19d4392455e398ea6cf40dad4d7cc61ded34965764fedd11843a3a79a70e587e",
+      "policy_inference_seconds": 0.21993111807387322
+    }
+  ]
+}

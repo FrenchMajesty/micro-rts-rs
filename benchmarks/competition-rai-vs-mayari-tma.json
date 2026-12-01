@@ -1,0 +1,1337 @@
+{
+  "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+  "utt_version": 2,
+  "checkpoint_sha256": "20b7c8520b8532d469a585a8c390edb096fc1d63a4379570c7518302adc967e9",
+  "experiment": "same frozen RAI policy on independent Rust and organizer Java; shared opponent orders and pre-issue agent allocator reservations",
+  "agent_effect_contract": "Java getAction may reserve temporary unit IDs. Replay only its measured pre-issue allocation delta; assert the live GameState is unchanged; compare full post-cycle state and allocator without normalization.",
+  "rai_revision": "edc4fac96e794de34b253b9375d9bf0815a36b56",
+  "conflict_policy": 1,
+  "map": "maps/8x8/basesWorkers8x8.xml",
+  "map_sha256": "1e6b4b74384f0820b63e065c3a122cd885dac36ae6843b5144a527c24052ade4",
+  "tick_limit": 1500,
+  "policy_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "oracle_build_fingerprint": "1baa6e753d2a9e6f302b",
+  "oracle_source_sha256": "0c9a09dcd720dbdc35f9f376d8596783ea88d43f8afcf87ad4eb5279e92546ab",
+  "native_source_sha256": "93c71765a1d52d14a8f29a059628837a95784ce9f7fc8addb0cb8856c3edacec",
+  "summaries": {
+    "mayari": {
+      "rust": {
+        "matches": 20,
+        "wins": 17,
+        "losses": 3,
+        "draws": 0,
+        "truncated": 0,
+        "mean_ticks": 462.05,
+        "by_policy_seat": {
+          "0": {
+            "wins": 9,
+            "losses": 1,
+            "draws": 0
+          },
+          "1": {
+            "wins": 8,
+            "losses": 2,
+            "draws": 0
+          }
+        }
+      },
+      "java": {
+        "matches": 20,
+        "wins": 17,
+        "losses": 3,
+        "draws": 0,
+        "truncated": 0,
+        "mean_ticks": 462.05,
+        "by_policy_seat": {
+          "0": {
+            "wins": 9,
+            "losses": 1,
+            "draws": 0
+          },
+          "1": {
+            "wins": 8,
+            "losses": 2,
+            "draws": 0
+          }
+        }
+      }
+    },
+    "tma": {
+      "rust": {
+        "matches": 20,
+        "wins": 13,
+        "losses": 2,
+        "draws": 5,
+        "truncated": 5,
+        "mean_ticks": 1172.65,
+        "by_policy_seat": {
+          "0": {
+            "wins": 4,
+            "losses": 1,
+            "draws": 5
+          },
+          "1": {
+            "wins": 9,
+            "losses": 1,
+            "draws": 0
+          }
+        }
+      },
+      "java": {
+        "matches": 20,
+        "wins": 13,
+        "losses": 2,
+        "draws": 5,
+        "truncated": 5,
+        "mean_ticks": 1172.65,
+        "by_policy_seat": {
+          "0": {
+            "wins": 4,
+            "losses": 1,
+            "draws": 5
+          },
+          "1": {
+            "wins": 9,
+            "losses": 1,
+            "draws": 0
+          }
+        }
+      }
+    }
+  },
+  "total_compared_ticks": 32694,
+  "all_engines_identical": true,
+  "matches": [
+    {
+      "opponent": "mayari",
+      "seed": 0,
+      "policy_seat": 0,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "2d5eb001483c56d20f1683f9eb1724d4c28c531dacdd38119dd446a8ece2871c",
+      "policy_inference_seconds": 0.35656616784399375,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "2d5eb001483c56d20f1683f9eb1724d4c28c531dacdd38119dd446a8ece2871c"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "2d5eb001483c56d20f1683f9eb1724d4c28c531dacdd38119dd446a8ece2871c"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 2346
+    },
+    {
+      "opponent": "mayari",
+      "seed": 0,
+      "policy_seat": 1,
+      "ticks": 326,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "198f9682dc53d729e5603f3e1e4f720d721010a98b53f3bece5d92dd226cfb58",
+      "policy_inference_seconds": 0.33004241849994287,
+      "rust": {
+        "ticks": 326,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "198f9682dc53d729e5603f3e1e4f720d721010a98b53f3bece5d92dd226cfb58"
+      },
+      "java": {
+        "ticks": 326,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "198f9682dc53d729e5603f3e1e4f720d721010a98b53f3bece5d92dd226cfb58"
+      },
+      "compared_ticks": 326,
+      "agent_reserved_unit_ids": 191
+    },
+    {
+      "opponent": "mayari",
+      "seed": 1,
+      "policy_seat": 0,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "b12993b124ba3fbda1fa0b5d368f63ba55d65c91abd3941034e8b3e258b5d96c",
+      "policy_inference_seconds": 0.3592127456795424,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "b12993b124ba3fbda1fa0b5d368f63ba55d65c91abd3941034e8b3e258b5d96c"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "b12993b124ba3fbda1fa0b5d368f63ba55d65c91abd3941034e8b3e258b5d96c"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 2346
+    },
+    {
+      "opponent": "mayari",
+      "seed": 1,
+      "policy_seat": 1,
+      "ticks": 346,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "42bbcda6c706adca55628bd066b321c9ee15f9a60fdf07aad102056fde1f0563",
+      "policy_inference_seconds": 0.3049119550269097,
+      "rust": {
+        "ticks": 346,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "42bbcda6c706adca55628bd066b321c9ee15f9a60fdf07aad102056fde1f0563"
+      },
+      "java": {
+        "ticks": 346,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "42bbcda6c706adca55628bd066b321c9ee15f9a60fdf07aad102056fde1f0563"
+      },
+      "compared_ticks": 346,
+      "agent_reserved_unit_ids": 283
+    },
+    {
+      "opponent": "mayari",
+      "seed": 2,
+      "policy_seat": 0,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "5dcda7374acd84c8de4eb176c9545fae5744448e1ee3472b4d57dff9c5c844d3",
+      "policy_inference_seconds": 0.4010320825036615,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "5dcda7374acd84c8de4eb176c9545fae5744448e1ee3472b4d57dff9c5c844d3"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "5dcda7374acd84c8de4eb176c9545fae5744448e1ee3472b4d57dff9c5c844d3"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 2348
+    },
+    {
+      "opponent": "mayari",
+      "seed": 2,
+      "policy_seat": 1,
+      "ticks": 346,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "9205ba397fe2eb0c150e1e9c44805d503613564835b4fe092a22dd067c8d3ea6",
+      "policy_inference_seconds": 0.312321039265953,
+      "rust": {
+        "ticks": 346,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "9205ba397fe2eb0c150e1e9c44805d503613564835b4fe092a22dd067c8d3ea6"
+      },
+      "java": {
+        "ticks": 346,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "9205ba397fe2eb0c150e1e9c44805d503613564835b4fe092a22dd067c8d3ea6"
+      },
+      "compared_ticks": 346,
+      "agent_reserved_unit_ids": 283
+    },
+    {
+      "opponent": "mayari",
+      "seed": 3,
+      "policy_seat": 0,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "f544cbb370286ac00042dd630bcaf715f2776afbb2584451a4fe57277a5e8c08",
+      "policy_inference_seconds": 0.22409801580943167,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "f544cbb370286ac00042dd630bcaf715f2776afbb2584451a4fe57277a5e8c08"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "f544cbb370286ac00042dd630bcaf715f2776afbb2584451a4fe57277a5e8c08"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 2346
+    },
+    {
+      "opponent": "mayari",
+      "seed": 3,
+      "policy_seat": 1,
+      "ticks": 745,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "8dfaae73fae88d9f8b8d52985c32d6643aaaa178925701b12eee622344297355",
+      "policy_inference_seconds": 0.6607635105028749,
+      "rust": {
+        "ticks": 745,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "loss",
+        "state_digest": "8dfaae73fae88d9f8b8d52985c32d6643aaaa178925701b12eee622344297355"
+      },
+      "java": {
+        "ticks": 745,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "loss",
+        "state_digest": "8dfaae73fae88d9f8b8d52985c32d6643aaaa178925701b12eee622344297355"
+      },
+      "compared_ticks": 745,
+      "agent_reserved_unit_ids": 1785
+    },
+    {
+      "opponent": "mayari",
+      "seed": 4,
+      "policy_seat": 0,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "90913612911205e518aa010c6cc02f098073db3a19cb29ba12c7fa50a5eebb9b",
+      "policy_inference_seconds": 0.3807601710432209,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "90913612911205e518aa010c6cc02f098073db3a19cb29ba12c7fa50a5eebb9b"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "90913612911205e518aa010c6cc02f098073db3a19cb29ba12c7fa50a5eebb9b"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 2346
+    },
+    {
+      "opponent": "mayari",
+      "seed": 4,
+      "policy_seat": 1,
+      "ticks": 715,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "b509f0aeb28820bd5aa4e5625cddc4ef8b0558920fb8f52ec0ff584fbc2b04fa",
+      "policy_inference_seconds": 0.7454986618249677,
+      "rust": {
+        "ticks": 715,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "loss",
+        "state_digest": "b509f0aeb28820bd5aa4e5625cddc4ef8b0558920fb8f52ec0ff584fbc2b04fa"
+      },
+      "java": {
+        "ticks": 715,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "loss",
+        "state_digest": "b509f0aeb28820bd5aa4e5625cddc4ef8b0558920fb8f52ec0ff584fbc2b04fa"
+      },
+      "compared_ticks": 715,
+      "agent_reserved_unit_ids": 1526
+    },
+    {
+      "opponent": "mayari",
+      "seed": 5,
+      "policy_seat": 0,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "5f86b469a218ab2841c2f2248c684005e34d463c0dcc7ad45e91f6b45e781493",
+      "policy_inference_seconds": 0.23717511055292562,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "5f86b469a218ab2841c2f2248c684005e34d463c0dcc7ad45e91f6b45e781493"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "5f86b469a218ab2841c2f2248c684005e34d463c0dcc7ad45e91f6b45e781493"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 2346
+    },
+    {
+      "opponent": "mayari",
+      "seed": 5,
+      "policy_seat": 1,
+      "ticks": 346,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "42bbcda6c706adca55628bd066b321c9ee15f9a60fdf07aad102056fde1f0563",
+      "policy_inference_seconds": 0.30912683287169784,
+      "rust": {
+        "ticks": 346,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "42bbcda6c706adca55628bd066b321c9ee15f9a60fdf07aad102056fde1f0563"
+      },
+      "java": {
+        "ticks": 346,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "42bbcda6c706adca55628bd066b321c9ee15f9a60fdf07aad102056fde1f0563"
+      },
+      "compared_ticks": 346,
+      "agent_reserved_unit_ids": 283
+    },
+    {
+      "opponent": "mayari",
+      "seed": 6,
+      "policy_seat": 0,
+      "ticks": 335,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "4ed14f777c995ab74035089bac825a98e7fd962915ca84fcc2e5b49d5e687aea",
+      "policy_inference_seconds": 0.4047437560511753,
+      "rust": {
+        "ticks": 335,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "4ed14f777c995ab74035089bac825a98e7fd962915ca84fcc2e5b49d5e687aea"
+      },
+      "java": {
+        "ticks": 335,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "4ed14f777c995ab74035089bac825a98e7fd962915ca84fcc2e5b49d5e687aea"
+      },
+      "compared_ticks": 335,
+      "agent_reserved_unit_ids": 2343
+    },
+    {
+      "opponent": "mayari",
+      "seed": 6,
+      "policy_seat": 1,
+      "ticks": 305,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "deb14736edadab93cafa12835f274d7a6abf0b280b9fbf4ee619c13ed31834ef",
+      "policy_inference_seconds": 0.31960938073461875,
+      "rust": {
+        "ticks": 305,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "deb14736edadab93cafa12835f274d7a6abf0b280b9fbf4ee619c13ed31834ef"
+      },
+      "java": {
+        "ticks": 305,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "deb14736edadab93cafa12835f274d7a6abf0b280b9fbf4ee619c13ed31834ef"
+      },
+      "compared_ticks": 305,
+      "agent_reserved_unit_ids": 162
+    },
+    {
+      "opponent": "mayari",
+      "seed": 7,
+      "policy_seat": 0,
+      "ticks": 425,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "4947b9dc88ff9657371a651cfece1d125f543bfb7200b964eb73b49b3907ece5",
+      "policy_inference_seconds": 0.4071707042166963,
+      "rust": {
+        "ticks": 425,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "4947b9dc88ff9657371a651cfece1d125f543bfb7200b964eb73b49b3907ece5"
+      },
+      "java": {
+        "ticks": 425,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "4947b9dc88ff9657371a651cfece1d125f543bfb7200b964eb73b49b3907ece5"
+      },
+      "compared_ticks": 425,
+      "agent_reserved_unit_ids": 304
+    },
+    {
+      "opponent": "mayari",
+      "seed": 7,
+      "policy_seat": 1,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "389a885b4c9fca3e99c98d08df1c0f313f0677b32a7cb9f7a1931c191f39b4bb",
+      "policy_inference_seconds": 0.28431434626691043,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "389a885b4c9fca3e99c98d08df1c0f313f0677b32a7cb9f7a1931c191f39b4bb"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "389a885b4c9fca3e99c98d08df1c0f313f0677b32a7cb9f7a1931c191f39b4bb"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 186
+    },
+    {
+      "opponent": "mayari",
+      "seed": 8,
+      "policy_seat": 0,
+      "ticks": 696,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "26db6e7af1da445fc3e89deff8c59c3bc811b9ed35b0a8f85762c0b19c60e11c",
+      "policy_inference_seconds": 0.7434139663819224,
+      "rust": {
+        "ticks": 696,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "loss",
+        "state_digest": "26db6e7af1da445fc3e89deff8c59c3bc811b9ed35b0a8f85762c0b19c60e11c"
+      },
+      "java": {
+        "ticks": 696,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "loss",
+        "state_digest": "26db6e7af1da445fc3e89deff8c59c3bc811b9ed35b0a8f85762c0b19c60e11c"
+      },
+      "compared_ticks": 696,
+      "agent_reserved_unit_ids": 844
+    },
+    {
+      "opponent": "mayari",
+      "seed": 8,
+      "policy_seat": 1,
+      "ticks": 906,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "92df2eecfc29f3a6e77a77b698fe3c1b8af7ccb271417c28152e0611a804aa94",
+      "policy_inference_seconds": 1.0015082129393704,
+      "rust": {
+        "ticks": 906,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "92df2eecfc29f3a6e77a77b698fe3c1b8af7ccb271417c28152e0611a804aa94"
+      },
+      "java": {
+        "ticks": 906,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "92df2eecfc29f3a6e77a77b698fe3c1b8af7ccb271417c28152e0611a804aa94"
+      },
+      "compared_ticks": 906,
+      "agent_reserved_unit_ids": 1549
+    },
+    {
+      "opponent": "mayari",
+      "seed": 9,
+      "policy_seat": 0,
+      "ticks": 325,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "7081514d54378b120d1c3401cdffa02005e12435c3fb912ae42d758a3f799d56",
+      "policy_inference_seconds": 0.31235179700888693,
+      "rust": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "7081514d54378b120d1c3401cdffa02005e12435c3fb912ae42d758a3f799d56"
+      },
+      "java": {
+        "ticks": 325,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "7081514d54378b120d1c3401cdffa02005e12435c3fb912ae42d758a3f799d56"
+      },
+      "compared_ticks": 325,
+      "agent_reserved_unit_ids": 2346
+    },
+    {
+      "opponent": "mayari",
+      "seed": 9,
+      "policy_seat": 1,
+      "ticks": 1150,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "bc4e0bad5580d9218ec0c0610f9714bbfe930abf65ad85f01da2116afc36465a",
+      "policy_inference_seconds": 1.3352620220393874,
+      "rust": {
+        "ticks": 1150,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "bc4e0bad5580d9218ec0c0610f9714bbfe930abf65ad85f01da2116afc36465a"
+      },
+      "java": {
+        "ticks": 1150,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "bc4e0bad5580d9218ec0c0610f9714bbfe930abf65ad85f01da2116afc36465a"
+      },
+      "compared_ticks": 1150,
+      "agent_reserved_unit_ids": 2095
+    },
+    {
+      "opponent": "tma",
+      "seed": 0,
+      "policy_seat": 0,
+      "ticks": 1180,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "014819375eb7f86922fc2fc21961f7444b97400d67022f11917f73e0355dc618",
+      "policy_inference_seconds": 1.6706101566087455,
+      "rust": {
+        "ticks": 1180,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "loss",
+        "state_digest": "014819375eb7f86922fc2fc21961f7444b97400d67022f11917f73e0355dc618"
+      },
+      "java": {
+        "ticks": 1180,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "loss",
+        "state_digest": "014819375eb7f86922fc2fc21961f7444b97400d67022f11917f73e0355dc618"
+      },
+      "compared_ticks": 1180,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 0,
+      "policy_seat": 1,
+      "ticks": 1342,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "f0cb37376de9ec88b97367b44b8b3445f0206e40fc3aaa0d91b1a5dc9e693f66",
+      "policy_inference_seconds": 1.7265666798339225,
+      "rust": {
+        "ticks": 1342,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "f0cb37376de9ec88b97367b44b8b3445f0206e40fc3aaa0d91b1a5dc9e693f66"
+      },
+      "java": {
+        "ticks": 1342,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "f0cb37376de9ec88b97367b44b8b3445f0206e40fc3aaa0d91b1a5dc9e693f66"
+      },
+      "compared_ticks": 1342,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 1,
+      "policy_seat": 0,
+      "ticks": 1500,
+      "terminated": false,
+      "truncated": true,
+      "result": "draw",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "c5c9bc25470a034a9c49a875f5f9e1e33377cb21e9af240652f6ea6e56b815be",
+      "policy_inference_seconds": 2.6075821390841156,
+      "rust": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "c5c9bc25470a034a9c49a875f5f9e1e33377cb21e9af240652f6ea6e56b815be"
+      },
+      "java": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "c5c9bc25470a034a9c49a875f5f9e1e33377cb21e9af240652f6ea6e56b815be"
+      },
+      "compared_ticks": 1500,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 1,
+      "policy_seat": 1,
+      "ticks": 885,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "543ec87ba006829e4cc9467b4e17a0abe287cd7d9a4107a9331050b1cc73630c",
+      "policy_inference_seconds": 1.2207122416002676,
+      "rust": {
+        "ticks": 885,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "543ec87ba006829e4cc9467b4e17a0abe287cd7d9a4107a9331050b1cc73630c"
+      },
+      "java": {
+        "ticks": 885,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "543ec87ba006829e4cc9467b4e17a0abe287cd7d9a4107a9331050b1cc73630c"
+      },
+      "compared_ticks": 885,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 2,
+      "policy_seat": 0,
+      "ticks": 1500,
+      "terminated": false,
+      "truncated": true,
+      "result": "draw",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "14131957c5cd558473b1cd1d11eef0a56f2fd4a31b04099b54d10892a28b5758",
+      "policy_inference_seconds": 2.692750992369838,
+      "rust": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "14131957c5cd558473b1cd1d11eef0a56f2fd4a31b04099b54d10892a28b5758"
+      },
+      "java": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "14131957c5cd558473b1cd1d11eef0a56f2fd4a31b04099b54d10892a28b5758"
+      },
+      "compared_ticks": 1500,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 2,
+      "policy_seat": 1,
+      "ticks": 1025,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "3729251806932de655e3c36980e307428ead7d45dcfda0011f17fb5b107d2ddd",
+      "policy_inference_seconds": 1.2122955519589595,
+      "rust": {
+        "ticks": 1025,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "3729251806932de655e3c36980e307428ead7d45dcfda0011f17fb5b107d2ddd"
+      },
+      "java": {
+        "ticks": 1025,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "3729251806932de655e3c36980e307428ead7d45dcfda0011f17fb5b107d2ddd"
+      },
+      "compared_ticks": 1025,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 3,
+      "policy_seat": 0,
+      "ticks": 1120,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "a14afa2722cdba5ae976a98fc9dc96d8567879142ff7f700fe9e84d4ce4c1574",
+      "policy_inference_seconds": 1.1114482494303957,
+      "rust": {
+        "ticks": 1120,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "a14afa2722cdba5ae976a98fc9dc96d8567879142ff7f700fe9e84d4ce4c1574"
+      },
+      "java": {
+        "ticks": 1120,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "a14afa2722cdba5ae976a98fc9dc96d8567879142ff7f700fe9e84d4ce4c1574"
+      },
+      "compared_ticks": 1120,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 3,
+      "policy_seat": 1,
+      "ticks": 1451,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "ef68862066f65c60c56a99b38d6ab380fc2e26f299ac86d2e571089b78efe69e",
+      "policy_inference_seconds": 2.3745703314780258,
+      "rust": {
+        "ticks": 1451,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "ef68862066f65c60c56a99b38d6ab380fc2e26f299ac86d2e571089b78efe69e"
+      },
+      "java": {
+        "ticks": 1451,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "ef68862066f65c60c56a99b38d6ab380fc2e26f299ac86d2e571089b78efe69e"
+      },
+      "compared_ticks": 1451,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 4,
+      "policy_seat": 0,
+      "ticks": 1500,
+      "terminated": false,
+      "truncated": true,
+      "result": "draw",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "c1e29c0d62632f6703b5b1fb2db7d5ef79efb7766c0e922335240b9cb3c90ef4",
+      "policy_inference_seconds": 2.64579706749646,
+      "rust": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "c1e29c0d62632f6703b5b1fb2db7d5ef79efb7766c0e922335240b9cb3c90ef4"
+      },
+      "java": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "c1e29c0d62632f6703b5b1fb2db7d5ef79efb7766c0e922335240b9cb3c90ef4"
+      },
+      "compared_ticks": 1500,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 4,
+      "policy_seat": 1,
+      "ticks": 905,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "7a17d9067a75c5d7100353fdfd6189a980e2d26d6dc60824438077ff906c332f",
+      "policy_inference_seconds": 0.9581947744591162,
+      "rust": {
+        "ticks": 905,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "loss",
+        "state_digest": "7a17d9067a75c5d7100353fdfd6189a980e2d26d6dc60824438077ff906c332f"
+      },
+      "java": {
+        "ticks": 905,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "loss",
+        "state_digest": "7a17d9067a75c5d7100353fdfd6189a980e2d26d6dc60824438077ff906c332f"
+      },
+      "compared_ticks": 905,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 5,
+      "policy_seat": 0,
+      "ticks": 1500,
+      "terminated": false,
+      "truncated": true,
+      "result": "draw",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "0c256bfdf869359927708f0c5f3f94eb7490c98ce27d92527230fad1ef05bc45",
+      "policy_inference_seconds": 2.80915450718021,
+      "rust": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "0c256bfdf869359927708f0c5f3f94eb7490c98ce27d92527230fad1ef05bc45"
+      },
+      "java": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "0c256bfdf869359927708f0c5f3f94eb7490c98ce27d92527230fad1ef05bc45"
+      },
+      "compared_ticks": 1500,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 5,
+      "policy_seat": 1,
+      "ticks": 980,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "89493f5a5a69d666018986ac8cd6e269b0bf6525809423ac0cbf41bb0bd659c9",
+      "policy_inference_seconds": 1.1733004632405937,
+      "rust": {
+        "ticks": 980,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "89493f5a5a69d666018986ac8cd6e269b0bf6525809423ac0cbf41bb0bd659c9"
+      },
+      "java": {
+        "ticks": 980,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "89493f5a5a69d666018986ac8cd6e269b0bf6525809423ac0cbf41bb0bd659c9"
+      },
+      "compared_ticks": 980,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 6,
+      "policy_seat": 0,
+      "ticks": 1330,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "57dc4fb6bd742ea5bf44029b2c2a566b1bae3263ae97934b96cb0cfe830b70e9",
+      "policy_inference_seconds": 1.7562890850822441,
+      "rust": {
+        "ticks": 1330,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "57dc4fb6bd742ea5bf44029b2c2a566b1bae3263ae97934b96cb0cfe830b70e9"
+      },
+      "java": {
+        "ticks": 1330,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "57dc4fb6bd742ea5bf44029b2c2a566b1bae3263ae97934b96cb0cfe830b70e9"
+      },
+      "compared_ticks": 1330,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 6,
+      "policy_seat": 1,
+      "ticks": 1175,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "5cf0ba20bbd82e438f53c30d862e2f9b8d6dd9c167a727acd106b16e3cd21371",
+      "policy_inference_seconds": 1.3247342266258784,
+      "rust": {
+        "ticks": 1175,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "5cf0ba20bbd82e438f53c30d862e2f9b8d6dd9c167a727acd106b16e3cd21371"
+      },
+      "java": {
+        "ticks": 1175,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "5cf0ba20bbd82e438f53c30d862e2f9b8d6dd9c167a727acd106b16e3cd21371"
+      },
+      "compared_ticks": 1175,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 7,
+      "policy_seat": 0,
+      "ticks": 1500,
+      "terminated": false,
+      "truncated": true,
+      "result": "draw",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "32368967b829e5159611a799d007403cf4149f9ee33937e9c4b4c358be0241c1",
+      "policy_inference_seconds": 2.4673570870654657,
+      "rust": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "32368967b829e5159611a799d007403cf4149f9ee33937e9c4b4c358be0241c1"
+      },
+      "java": {
+        "ticks": 1500,
+        "terminated": false,
+        "truncated": true,
+        "winner": -1,
+        "result": "draw",
+        "state_digest": "32368967b829e5159611a799d007403cf4149f9ee33937e9c4b4c358be0241c1"
+      },
+      "compared_ticks": 1500,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 7,
+      "policy_seat": 1,
+      "ticks": 920,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "48e7af1195b656de3543a0f847a235ac6c77895566e94a989760305b68278347",
+      "policy_inference_seconds": 1.1180420685559511,
+      "rust": {
+        "ticks": 920,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "48e7af1195b656de3543a0f847a235ac6c77895566e94a989760305b68278347"
+      },
+      "java": {
+        "ticks": 920,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "48e7af1195b656de3543a0f847a235ac6c77895566e94a989760305b68278347"
+      },
+      "compared_ticks": 920,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 8,
+      "policy_seat": 0,
+      "ticks": 685,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "cdbfa52dc6bcf46b367ac3bde13c9bd5099f5743fc26def86912489e547149fd",
+      "policy_inference_seconds": 1.9484058534144424,
+      "rust": {
+        "ticks": 685,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "cdbfa52dc6bcf46b367ac3bde13c9bd5099f5743fc26def86912489e547149fd"
+      },
+      "java": {
+        "ticks": 685,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "cdbfa52dc6bcf46b367ac3bde13c9bd5099f5743fc26def86912489e547149fd"
+      },
+      "compared_ticks": 685,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 8,
+      "policy_seat": 1,
+      "ticks": 1375,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "ddd9a8958d7f5df89c2347a1f4c32dba2fa53077f47eef0a1e47d3f03d996eca",
+      "policy_inference_seconds": 1.9241716546239331,
+      "rust": {
+        "ticks": 1375,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "ddd9a8958d7f5df89c2347a1f4c32dba2fa53077f47eef0a1e47d3f03d996eca"
+      },
+      "java": {
+        "ticks": 1375,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "ddd9a8958d7f5df89c2347a1f4c32dba2fa53077f47eef0a1e47d3f03d996eca"
+      },
+      "compared_ticks": 1375,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 9,
+      "policy_seat": 0,
+      "ticks": 815,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "4609d22d2788f44e4b344e1851031478dc9eaba78e93aba5feb85426298abaa6",
+      "policy_inference_seconds": 0.882919259427581,
+      "rust": {
+        "ticks": 815,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "4609d22d2788f44e4b344e1851031478dc9eaba78e93aba5feb85426298abaa6"
+      },
+      "java": {
+        "ticks": 815,
+        "terminated": true,
+        "truncated": false,
+        "winner": 0,
+        "result": "win",
+        "state_digest": "4609d22d2788f44e4b344e1851031478dc9eaba78e93aba5feb85426298abaa6"
+      },
+      "compared_ticks": 815,
+      "agent_reserved_unit_ids": 0
+    },
+    {
+      "opponent": "tma",
+      "seed": 9,
+      "policy_seat": 1,
+      "ticks": 765,
+      "terminated": true,
+      "truncated": false,
+      "result": "win",
+      "per_tick_state_observation_mask_and_action_match": true,
+      "state_digest": "b86ab6541664aacbfcb9be49b5d96d6150ae10e84088a8647bf8f1f1d778f063",
+      "policy_inference_seconds": 1.0827536796568893,
+      "rust": {
+        "ticks": 765,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "b86ab6541664aacbfcb9be49b5d96d6150ae10e84088a8647bf8f1f1d778f063"
+      },
+      "java": {
+        "ticks": 765,
+        "terminated": true,
+        "truncated": false,
+        "winner": 1,
+        "result": "win",
+        "state_digest": "b86ab6541664aacbfcb9be49b5d96d6150ae10e84088a8647bf8f1f1d778f063"
+      },
+      "compared_ticks": 765,
+      "agent_reserved_unit_ids": 0
+    }
+  ],
+  "mayari": {
+    "java_class": "mayariBot.mayari",
+    "jar_sha256": "f7f5e52885418889039c200d6975561fd78d9e56c1480a2aa19ddf9b64141a70"
+  },
+  "tma": {
+    "java_class": "ai.tma.TMA",
+    "revision": "7eee64e20deceaa19a65d06b7935a7c1ec7cffa6",
+    "source_sha256": "88c82f5d367b421b0cca04b87816acd726bf7b0acb64d3655b8385b7e0ea0d35",
+    "build": "strategiesV2; unused obsolete wildcard import removed only in temporary build"
+  },
+  "replays": {
+    "file": "competition-rai-vs-mayari-tma.json.replays.jsonl.gz",
+    "sha256": "768a2dfd877f0530df69375c8304155105815720ca95691c68901440c26a86ec"
+  },
+  "rust_only_replay_verification": {
+    "matches": 40,
+    "ticks": 32694,
+    "all_state_hashes_matched": true,
+    "java_process_required": false
+  }
+}

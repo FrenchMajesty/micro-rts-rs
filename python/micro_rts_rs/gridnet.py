@@ -5,7 +5,7 @@ from itertools import product
 
 import numpy as np
 
-from ._native import ACTIONS, CELLS, WIDTH
+from ._native import CELLS
 
 GROUPS = (6, 4, 4, 4, 4, 7, 49)
 OFFSETS = tuple(sum(GROUPS[:index]) for index in range(len(GROUPS)))
@@ -44,12 +44,12 @@ class GridNetInput:
     factor_mask: np.ndarray
 
 
-def project_native(observation):
-    """Project a fully observed Relay view, leaving relay and player banks out."""
+def native_features(observation):
+    """Return the shared HP, cargo, owner, kind, action, and wall planes."""
     board = observation["board"]
     if not board[..., 2].all():
-        raise ValueError("the published GridNet checkpoint requires full observation")
-    raw_features = (
+        raise ValueError("the published checkpoint requires full observation")
+    return (
         board[..., 5],
         board[..., 6],
         board[..., 3],
@@ -57,11 +57,8 @@ def project_native(observation):
         _ORDER_FEATURES[board[..., 7]],
         board[..., 0],
     )
-    encoded = np.concatenate([
-        one_hot[np.clip(values, 0, len(one_hot) - 1)]
-        for values, one_hot in zip(raw_features, _ONE_HOT)
-    ], axis=-1)
 
+def native_inputs(observation, encoded):
     source = observation["source_mask"].astype(bool)
     native_mask = observation["action_mask"].astype(bool) & source[:, None]
     factors = np.zeros((CELLS, MASK_WIDTH), dtype=bool)
@@ -69,6 +66,18 @@ def project_native(observation):
         for group, value in command:
             factors[:, OFFSETS[group] + value] |= native_mask[:, action]
     return GridNetInput(encoded, source, factors)
+
+
+def encode_gridnet(features):
+    return np.concatenate([
+        one_hot[np.clip(values, 0, len(one_hot) - 1)]
+        for values, one_hot in zip(features, _ONE_HOT)
+    ], axis=-1)
+
+
+def project_native(observation):
+    """Project a fully observed Relay view, leaving relay and player banks out."""
+    return native_inputs(observation, encode_gridnet(native_features(observation)))
 
 
 def _command_key(row):
@@ -93,7 +102,7 @@ def validate_gridnet_actions(actions, inputs):
 
 def decode_native(actions, observation, inputs):
     """Decode sampled GridNet factors and validate the composed native actions."""
-    if inputs.board.shape != (WIDTH, WIDTH, CHANNELS):
+    if inputs.source_mask.shape != (CELLS,) or inputs.factor_mask.shape != (CELLS, MASK_WIDTH):
         raise ValueError("expected an 8×8 native projection")
     validate_gridnet_actions(actions, inputs)
     decoded = np.zeros(CELLS, dtype=np.int64)

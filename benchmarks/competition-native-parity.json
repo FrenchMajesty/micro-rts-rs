@@ -1,0 +1,457 @@
+{
+  "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+  "oracle_build_fingerprint": "744663c30023913f57ee",
+  "utt_version": 2,
+  "conflict_policy": 1,
+  "comparison": "independent Rust simulator versus organizer Java engine",
+  "fixtures": [
+    {
+      "name": "mutual_lethal",
+      "view": "gridnet",
+      "compared_ticks": 5
+    },
+    {
+      "name": "contested_move",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "spawn_move_conflict",
+      "view": "gridnet",
+      "compared_ticks": 55
+    },
+    {
+      "name": "harvest_last_resource",
+      "view": "gridnet",
+      "compared_ticks": 22
+    },
+    {
+      "name": "production_budget",
+      "view": "gridnet",
+      "compared_ticks": 52
+    },
+    {
+      "name": "killed_producer_still_completes",
+      "view": "gridnet",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_hits_vacated_cell",
+      "view": "gridnet",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_before_move",
+      "view": "gridnet",
+      "compared_ticks": 1
+    },
+    {
+      "name": "ranged_euclidean",
+      "view": "gridnet",
+      "compared_ticks": 6
+    },
+    {
+      "name": "illegal_move_duration",
+      "view": "gridnet",
+      "compared_ticks": 11
+    },
+    {
+      "name": "illegal_base_attack_duration",
+      "view": "gridnet",
+      "compared_ticks": 11
+    },
+    {
+      "name": "illegal_base_harvest_duration",
+      "view": "gridnet",
+      "compared_ticks": 11
+    },
+    {
+      "name": "reserved_cost_and_destination",
+      "view": "gridnet",
+      "compared_ticks": 52
+    },
+    {
+      "name": "move_away_attack_eta_4",
+      "view": "gridnet",
+      "compared_ticks": 6
+    },
+    {
+      "name": "move_away_attack_eta_5",
+      "view": "gridnet",
+      "compared_ticks": 6
+    },
+    {
+      "name": "return_cargo",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "rai_byte_projection",
+      "view": "gridnet",
+      "compared_ticks": 2
+    },
+    {
+      "name": "rectangular_walls",
+      "view": "gridnet",
+      "compared_ticks": 12
+    },
+    {
+      "name": "produce_Base",
+      "view": "gridnet",
+      "compared_ticks": 201
+    },
+    {
+      "name": "produce_Barracks",
+      "view": "gridnet",
+      "compared_ticks": 101
+    },
+    {
+      "name": "produce_Heavy",
+      "view": "gridnet",
+      "compared_ticks": 121
+    },
+    {
+      "name": "produce_Light",
+      "view": "gridnet",
+      "compared_ticks": 81
+    },
+    {
+      "name": "produce_Ranged",
+      "view": "gridnet",
+      "compared_ticks": 101
+    },
+    {
+      "name": "mutual_lethal",
+      "view": "rai",
+      "compared_ticks": 5
+    },
+    {
+      "name": "contested_move",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "spawn_move_conflict",
+      "view": "rai",
+      "compared_ticks": 55
+    },
+    {
+      "name": "harvest_last_resource",
+      "view": "rai",
+      "compared_ticks": 22
+    },
+    {
+      "name": "production_budget",
+      "view": "rai",
+      "compared_ticks": 52
+    },
+    {
+      "name": "killed_producer_still_completes",
+      "view": "rai",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_hits_vacated_cell",
+      "view": "rai",
+      "compared_ticks": 2
+    },
+    {
+      "name": "attack_before_move",
+      "view": "rai",
+      "compared_ticks": 1
+    },
+    {
+      "name": "ranged_euclidean",
+      "view": "rai",
+      "compared_ticks": 6
+    },
+    {
+      "name": "illegal_move_duration",
+      "view": "rai",
+      "compared_ticks": 11
+    },
+    {
+      "name": "illegal_base_attack_duration",
+      "view": "rai",
+      "compared_ticks": 11
+    },
+    {
+      "name": "illegal_base_harvest_duration",
+      "view": "rai",
+      "compared_ticks": 11
+    },
+    {
+      "name": "reserved_cost_and_destination",
+      "view": "rai",
+      "compared_ticks": 52
+    },
+    {
+      "name": "move_away_attack_eta_4",
+      "view": "rai",
+      "compared_ticks": 6
+    },
+    {
+      "name": "move_away_attack_eta_5",
+      "view": "rai",
+      "compared_ticks": 6
+    },
+    {
+      "name": "return_cargo",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "rai_byte_projection",
+      "view": "rai",
+      "compared_ticks": 2
+    },
+    {
+      "name": "rectangular_walls",
+      "view": "rai",
+      "compared_ticks": 12
+    },
+    {
+      "name": "produce_Base",
+      "view": "rai",
+      "compared_ticks": 201
+    },
+    {
+      "name": "produce_Barracks",
+      "view": "rai",
+      "compared_ticks": 101
+    },
+    {
+      "name": "produce_Heavy",
+      "view": "rai",
+      "compared_ticks": 121
+    },
+    {
+      "name": "produce_Light",
+      "view": "rai",
+      "compared_ticks": 81
+    },
+    {
+      "name": "produce_Ranged",
+      "view": "rai",
+      "compared_ticks": 101
+    }
+  ],
+  "cases": [
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 870,
+      "terminal": true,
+      "winner": 1,
+      "state_digest": "387cd921ec5386b8de2266a2af1a13c950da5d59495b226d015ab1d51b7cffb8"
+    },
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "gridnet",
+      "seed": 1,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "2d3a1ea87e80191d1d5e14035717bfdefc0aafd497bc28fc8e2c66eb1dedaecb"
+    },
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "gridnet",
+      "seed": 2,
+      "ticks": 983,
+      "terminal": true,
+      "winner": 1,
+      "state_digest": "beca27e78c7bcb85e7fcf3b81d9cc9e4c695ce322033a22476c782f4424756ff"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 1983,
+      "terminal": true,
+      "winner": 1,
+      "state_digest": "7f8a1c2373b8045fcc226cd5ed1a7468a31b0c77f92b11ad088a55d1e81e27f3"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "gridnet",
+      "seed": 1,
+      "ticks": 3000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "723b4df2b74912f16553f2e8b28cf3e3b9f06e7981b9e6586179bc5394850c4a"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "gridnet",
+      "seed": 2,
+      "ticks": 2666,
+      "terminal": true,
+      "winner": 1,
+      "state_digest": "0c7e4d96f4819a419cc3afe348ded51b17dfa6fd07be9f818ff76470d6234a88"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 5000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "f5393fbbc8c5992aefe8a448ef61a128671323c2a2965ac5c88b11bd6c95862a"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "gridnet",
+      "seed": 1,
+      "ticks": 5000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "09fc936a1a0dc1bf46dd06919df1623c60753f1e60488ea10d8dcf6ff57f327d"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "gridnet",
+      "seed": 2,
+      "ticks": 5000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "c01373996bee7218d97a06aab5e0d7befef719fd595cf57dd1f323a2acfb760c"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "gridnet",
+      "seed": 0,
+      "ticks": 8000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "62711d6407f2896f2583dc86173eae5fa0b28e98e96cbc967ffe1a9bc66d208f"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "gridnet",
+      "seed": 1,
+      "ticks": 8000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "b271736ae140d1d989894646c2640822cd1eb3550860a4a988b2c366c87e57a9"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "gridnet",
+      "seed": 2,
+      "ticks": 8000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "28449a31ea32d654318c8f77fdc3254b3b390ba466a8379b67ac887a7909c5e9"
+    },
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 1500,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "e5e523e4854709a5cb13a0d9c4a37c292dee3d23253b779772463fcb9d4b82de"
+    },
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "rai",
+      "seed": 1,
+      "ticks": 897,
+      "terminal": true,
+      "winner": 0,
+      "state_digest": "56d975815b2b0d9532d08b3c71e003b5f4a00d76b0eacd9f5a60c08ca3098f8a"
+    },
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "view": "rai",
+      "seed": 2,
+      "ticks": 1355,
+      "terminal": true,
+      "winner": 1,
+      "state_digest": "4139efcdb3474494554249768309a822d2e34a2e173d22ed0a3aec32b9b03f9e"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 2862,
+      "terminal": true,
+      "winner": 1,
+      "state_digest": "b000b8be585e25f2eafbda7d870a1e3fe3e93abaa1fbb6ebcd72cfbf41e1c07d"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "rai",
+      "seed": 1,
+      "ticks": 1554,
+      "terminal": true,
+      "winner": 0,
+      "state_digest": "3b7d491dafc3b3fd0e329f0ee00473838e6c26924c7ab309ef477357e90859dd"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "view": "rai",
+      "seed": 2,
+      "ticks": 3000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "0521122a34e6adc1ab4f62c37c24a50371acc8a9c6ce7322ad66dc089d643dda"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 5000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "a6721498192f66f0f40ee8e20a5c044a4a18ad643919db4c2b98c56a3b1caa38"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "rai",
+      "seed": 1,
+      "ticks": 5000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "1011e8de8d6b16d3d867e4aeb0eb061597ef0bb7d3485bd6131fbd7fe15eb9e7"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "view": "rai",
+      "seed": 2,
+      "ticks": 5000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "c3ebfcc9d31821ff15e5f441e14c1493b23895bf9b20ce5c9bb8d51050bcba5f"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "rai",
+      "seed": 0,
+      "ticks": 8000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "ff644cae99ae048c2e2e220e22872e614035d01833d29cb3491c1eb9e464d28c"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "rai",
+      "seed": 1,
+      "ticks": 8000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "4168bed8ec37a750473739587c647476a32e7e4a62f477891a6b6b7ac60f0c16"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "view": "rai",
+      "seed": 2,
+      "ticks": 8000,
+      "terminal": false,
+      "winner": -1,
+      "state_digest": "f0a1c90364a160d01ed517cc4852b25cc37a81b78fc11321147f83bbc877554b"
+    }
+  ]
+}

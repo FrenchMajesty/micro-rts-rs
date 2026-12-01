@@ -1,0 +1,156 @@
+{
+  "policy": "raisocketai",
+  "checkpoint_sha256": "20b7c8520b8532d469a585a8c390edb096fc1d63a4379570c7518302adc967e9",
+  "opponent": "mayari",
+  "java": {
+    "tick_limit": 2000,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "truncated": 0,
+    "mean_ticks": 400.9,
+    "joint_ticks_per_second": 559.2,
+    "matches": [
+      {
+        "seed": 7,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 513,
+        "truncated": false
+      },
+      {
+        "seed": 7,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 305,
+        "truncated": false
+      },
+      {
+        "seed": 11,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 325,
+        "truncated": false
+      },
+      {
+        "seed": 11,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 376,
+        "truncated": false
+      },
+      {
+        "seed": 23,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 335,
+        "truncated": false
+      },
+      {
+        "seed": 23,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 376,
+        "truncated": false
+      },
+      {
+        "seed": 42,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 335,
+        "truncated": false
+      },
+      {
+        "seed": 42,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 380,
+        "truncated": false
+      },
+      {
+        "seed": 57,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 345,
+        "truncated": false
+      },
+      {
+        "seed": 57,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 976,
+        "truncated": false
+      },
+      {
+        "seed": 71,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 325,
+        "truncated": false
+      },
+      {
+        "seed": 71,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 515,
+        "truncated": false
+      },
+      {
+        "seed": 89,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 325,
+        "truncated": false
+      },
+      {
+        "seed": 89,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 291,
+        "truncated": false
+      },
+      {
+        "seed": 101,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 475,
+        "truncated": false
+      },
+      {
+        "seed": 101,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 305,
+        "truncated": false
+      },
+      {
+        "seed": 131,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 595,
+        "truncated": false
+      },
+      {
+        "seed": 131,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 291,
+        "truncated": false
+      },
+      {
+        "seed": 157,
+        "policy_seat": 0,
+        "outcome": "win",
+        "ticks": 325,
+        "truncated": false
+      },
+      {
+        "seed": 157,
+        "policy_seat": 1,
+        "outcome": "win",
+        "ticks": 305,
+        "truncated": false
+      }
+    ]
+  }
+}

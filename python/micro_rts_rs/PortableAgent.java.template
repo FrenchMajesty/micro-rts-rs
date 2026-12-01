@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Generated from the frozen Rust-trained checkpoint. No Python or native library.
+package ai.abstraction.submissions.rust_trained;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import ai.core.AI;
+import ai.core.ParameterSpecification;
+import rts.GameState;
+import rts.PlayerAction;
+import rts.UnitAction;
+import rts.units.Unit;
+import rts.units.UnitTypeTable;
+
+public class Agent extends AI {
+    private final UnitTypeTable utt;
+    private static final int[] SIZES={6,4,4,4,4,7,49};
+    private static final float[] w1=W1(),b1=B1(),w2=W2(),b2=B2();
+    // WEIGHTS
+    public Agent(UnitTypeTable table) {utt=table;}
+    public void reset() {}
+    public AI clone() {return new Agent(utt);}
+    public List<ParameterSpecification> getParameters() {return Collections.emptyList();}
+
+    public float[][] logits(int player,GameState gs) {
+        int w=gs.getPhysicalGameState().getWidth(),h=gs.getPhysicalGameState().getHeight();
+        int[][][] raw=gs.getVectorObservation(player);
+        float[][] input=new float[w*h][29];
+        int[] categories={5,5,3,8,6,2};
+        for(int y=0;y<h;y++) for(int x=0;x<w;x++) {
+            int start=0;
+            for(int f=0;f<6;f++) {input[y*w+x][start+Math.max(0,Math.min(categories[f]-1,raw[f][y][x]))]=1;start+=categories[f];}
+        }
+        float[][] hidden=new float[w*h][16];
+        for(int y=0;y<h;y++) for(int x=0;x<w;x++) for(int o=0;o<16;o++) {
+            float sum=b1[o];
+            for(int i=0;i<29;i++) for(int ky=0;ky<3;ky++) for(int kx=0;kx<3;kx++) {
+                int yy=y+ky-1,xx=x+kx-1;
+                if(xx>=0&&xx<w&&yy>=0&&yy<h) sum+=w1[((o*29+i)*3+ky)*3+kx]*input[yy*w+xx][i];
+            }
+            hidden[y*w+x][o]=Math.max(0,sum);
+        }
+        float[][] result=new float[w*h][78];
+        for(int cell=0;cell<w*h;cell++) for(int o=0;o<78;o++) {
+            float sum=b2[o];for(int i=0;i<16;i++)sum+=w2[o*16+i]*hidden[cell][i];result[cell][o]=sum;
+        }
+        return result;
+    }
+
+    public int[][] choices(int player,GameState gs) {
+        float[][] logits=logits(player,gs);
+        int w=gs.getPhysicalGameState().getWidth();
+        ArrayList<int[]> rows=new ArrayList<>();
+        // GridNet row order is part of the policy interface.
+        for(int cell=0;cell<logits.length;cell++) {
+            Unit u=gs.getPhysicalGameState().getUnitAt(cell%w,cell/w);
+            if(u==null||u.getPlayer()!=player||gs.getActionAssignment(u)!=null)continue;
+            int[] mask=new int[78];UnitAction.getValidActionArray(u,gs,utt,mask,7,0);
+            int[] row=new int[8];row[0]=cell;int start=0;
+            for(int g=0;g<7;g++) {
+                int best=0;float score=Float.NEGATIVE_INFINITY;
+                for(int v=0;v<SIZES[g];v++) if(mask[start+v]!=0 && logits[cell][start+v]>score) {score=logits[cell][start+v];best=v;}
+                row[g+1]=best;start+=SIZES[g];
+            }
+            rows.add(row);
+        }
+        return rows.toArray(new int[0][]);
+    }
+
+    public PlayerAction getAction(int player,GameState gs) {
+        PlayerAction pa=PlayerAction.fromVectorAction(choices(player,gs),gs,utt,player,7);
+        pa.fillWithNones(gs,player,1);return pa;
+    }
+}

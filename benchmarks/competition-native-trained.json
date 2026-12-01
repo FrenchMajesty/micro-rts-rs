@@ -1,0 +1,90 @@
+{
+  "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+  "checkpoint_sha256": "7cbf494d6df94084ac19c38ba811732babffb1e712af8e0525043d462e850924",
+  "inference": "same frozen weights: PyTorch on Rust simulator vs self-contained Java AI on organizer engine",
+  "submission_validation": "PASS: /Users/verdi/Development/micro-rts-rs/.cache/competition-portable/rust-trained",
+  "max_logit_absolute_error": 1.1920928955078125e-07,
+  "max_masked_probability_absolute_error": 5.960464477539063e-08,
+  "matches": [
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "policy_seat": 0,
+      "ticks": 190,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "948990466c08449ba9b463da5bd0495f4e07fa3f6fb0b061d3bce6f7da323670"
+    },
+    {
+      "map": "maps/8x8/basesWorkers8x8.xml",
+      "policy_seat": 1,
+      "ticks": 465,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "101bc57db85bf17f7bc99d7ec53c98596fdcdfcc863dca85b2cf52e85a215e11"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "policy_seat": 0,
+      "ticks": 375,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "dfacdd1b5e1991949a134637e19002c46da03e0312eb6810a95d0aa037acc2bf"
+    },
+    {
+      "map": "maps/16x16/basesWorkers16x16.xml",
+      "policy_seat": 1,
+      "ticks": 1095,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "0869c929f6f98e9035e0fc751cbff8fb02dc550de2fc7d1c3d8f12c01cca914d"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "policy_seat": 0,
+      "ticks": 695,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "6be77f0b263268a2e6030fd9f467f4fee5b1635cbf90ff8bbe4ac01fee61f97a"
+    },
+    {
+      "map": "maps/basesWorkers32x32A.xml",
+      "policy_seat": 1,
+      "ticks": 1415,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "a30acffb5cfc6d86d28000506ca20f2c8b6a55e5161a8a7b0c59f859babeb9be"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "policy_seat": 0,
+      "ticks": 1340,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "0a28273d02bfd1af0c4d58d772378088716ffca49c48c04ed3b67f06466ce55f"
+    },
+    {
+      "map": "maps/GardenOfWar64x64.xml",
+      "policy_seat": 1,
+      "ticks": 1495,
+      "terminated": true,
+      "truncated": false,
+      "result": "loss",
+      "actions_and_per_tick_states_matched": true,
+      "state_digest": "3da4a16374005dcf8593a303a2427213d1a16f2af1c65d943d478c26e27379b1"
+    }
+  ]
+}

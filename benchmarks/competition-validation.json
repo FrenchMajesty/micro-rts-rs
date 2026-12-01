@@ -1,0 +1,28 @@
+{
+  "profile": {
+    "engine_revision": "9826cc3fff5257e68d04498101d355efb4922d62",
+    "utt_version": 2,
+    "conflict_policy": 1,
+    "observation": "full"
+  },
+  "independent_simulators": true,
+  "native_core_source_sha256": "93c71765a1d52d14a8f29a059628837a95784ce9f7fc8addb0cb8856c3edacec",
+  "java_oracle_source_sha256": "78b19c58e869da64fd3093392c9b117973a2a3e51e473f40eede77af72246038",
+  "oracle_build_fingerprint": "744663c30023913f57ee",
+  "seeded_cases": 24,
+  "seeded_ticks": 100170,
+  "targeted_cases": 46,
+  "rai_completed_matches": 8,
+  "rust_trained_java_completed_matches": 8,
+  "rust_training_ticks": 6000,
+  "training_checkpoint_sha256": "7cbf494d6df94084ac19c38ba811732babffb1e712af8e0525043d462e850924",
+  "exported_agent_sha256": "d0f7507f17d0f0fa39a53723714713cfe24463f21efde2e0a05acf907b42cc8e",
+  "organizer_validator_passed": true,
+  "map_sha256": {
+    "maps/8x8/basesWorkers8x8.xml": "1e6b4b74384f0820b63e065c3a122cd885dac36ae6843b5144a527c24052ade4",
+    "maps/16x16/basesWorkers16x16.xml": "a4337f80097a4f23187c8806fa07ce107c72a81162597a0fad0f93c25413e246",
+    "maps/basesWorkers32x32A.xml": "bd821ec7f1ffd982cdaa5c851663ff234891fc431c2909d7ca04db8852805b5f",
+    "maps/GardenOfWar64x64.xml": "ac64348dd24f4ca16841f78c6b6f4c3727fd4757dbad6b44107e7b3cf257ce0b"
+  },
+  "validation_scope": "Tested deterministic competition profile, maps, order trajectories and frozen policies; no claim about other UTT versions, fog, nondeterministic conflicts, or future organizer changes"
+}
