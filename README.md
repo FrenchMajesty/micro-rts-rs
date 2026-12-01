@@ -37,10 +37,11 @@ Compatibility evidence is from **two independent engines**, Rust and Java:
 - 24 seeded trajectories totaling 100,170 ticks across all four maps and both
   GridNet and RAI view formats, checked every tick through elimination or each
   map's full cap.
-- 46 targeted differential checks cover lethal simultaneous combat, completion
+- 58 targeted differential checks cover lethal simultaneous combat, completion
   ordering, contested movement and spawning, resource depletion, production
   budgets and timings, illegal-action replacement durations, moving-target
-  attack masks, walls, rectangular maps, and RAI byte conversion.
+  attack masks, walls, rectangular maps, RAI byte conversion, and the reservation
+  and wait-duration effects of unavailable orders.
 - The unchanged published RAISocketAI checkpoint completed eight side-swapped
   8×8 matches against random, WorkerRush, LightRush, and HeavyRush. Both engines
   matched on every state, observation, mask, and sampled policy decision.
@@ -53,7 +54,7 @@ Compatibility evidence is from **two independent engines**, Rust and Java:
 Reports and frozen artifacts:
 [validation manifest](benchmarks/competition-validation.json),
 [seeded trajectories](benchmarks/competition-native-parity.json),
-[targeted checks](benchmarks/competition-native-fixtures.json),
+[targeted checks and review regressions](benchmarks/competition-review-fixes.json),
 [RAISocketAI](benchmarks/competition-native-rai.json),
 [Rust-trained Java transfer](benchmarks/competition-native-trained.json),
 [training report](benchmarks/rust-trained/training.json),
@@ -62,6 +63,11 @@ Reports and frozen artifacts:
 The small trained policy loses to WorkerRush in both engines; it demonstrates
 deployment compatibility, not competitive playing strength. Eight RAI matches
 are a correctness smoke test, not a statistically reliable strength estimate.
+
+The post-review validation reran all 58 targeted checks and eight seeded
+trajectories totaling 11,370 ticks against Java. It also replayed all 40 strong
+opponent matches in Rust with unchanged hashes. Snapshot loading rejects pending
+movement or production outside the map before changing the current match.
 
 The stronger-opponent comparison is recorded separately in
 [RAISocketAI vs Mayari and TMA](benchmarks/competition-rai-vs-mayari-tma.json).

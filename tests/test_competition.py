@@ -140,6 +140,36 @@ def test_invalid_loaded_action_fields_raise():
         match.load(state)
 
 
+@pytest.mark.parametrize("action_type", [1, 4])
+@pytest.mark.parametrize(
+    "position,direction", [((0, 1), 3), ((7, 1), 1), ((1, 0), 0), ((1, 7), 2)]
+)
+def test_off_board_pending_destinations_are_rejected_without_changing_match(
+    action_type, position, direction
+):
+    from micro_rts_rs.competition_fixtures import state, unit, pending
+
+    match = NativeMicroRTS(record_replay=True)
+    match.step([[], []])
+    before = match.snapshot()
+    replay_before = match.replay_json()
+    action_args = {"unitType": "Worker"} if action_type == 4 else {}
+    invalid = state(
+        [
+            unit(0, "Base" if action_type == 4 else "Worker", 0, *position),
+            unit(1, "Base", 1, 6, 6),
+        ],
+        [pending(0, 0, action_type, parameter=direction, **action_args)],
+        time=9,
+    )
+    with pytest.raises(ValueError, match="pending destination outside map"):
+        match.load(invalid)
+    assert match.snapshot() == before
+    assert match.replay_json() == replay_before
+    match.step([[], []])
+    assert match.frame[0] == 2
+
+
 def test_java_agent_id_reservations_precede_native_production():
     match = NativeMicroRTS()
     state = match.snapshot()
@@ -194,6 +224,28 @@ def test_adversarial_native_expected_outcomes():
         ]
     ] == ["Worker", "Worker"]
     assert len(outcomes["production_budget"]["gameState"]["pgs"]["units"]) == 4
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "edge_left_move_reservation",
+        "edge_right_move_reservation",
+        "edge_left_produce_reservation",
+        "edge_right_produce_reservation",
+        "unaffordable_production_wait_duration",
+        "unaffordable_production_filters_following_move",
+    ],
+)
+def test_unavailable_orders_keep_java_reservation_and_wait_semantics(name):
+    _, initial, orders, _ = next(case for case in fixtures() if case[0] == name)
+    match = NativeMicroRTS()
+    match.load(initial)
+    match.step(orders)
+    assignments = match.snapshot()["gameState"]["actions"]
+    own = [a for a in assignments if a["ID"] in (0, 1)]
+    duration = 200 if "produce" in name or "production" in name else 10
+    assert own == [dict(ID=0, time=0, action=dict(type=0, parameter=duration))]
 
 
 def test_reward_and_timeout_are_separate():

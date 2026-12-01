@@ -139,6 +139,67 @@ def fixtures():
         [[[9, 1, 1, 0, 0, 0, 0, 0]], []],
         11,
     )
+    for action_type in (1, 4):
+        for edge in ("left", "right"):
+            # Java reserves a raw linear index before rejecting the edge order.
+            # Its row-wrapped destination conflicts with the second worker.
+            units = [
+                unit(0, "Worker", 0, 0 if edge == "left" else 7, 1),
+                unit(
+                    1,
+                    "Worker",
+                    0,
+                    6 if edge == "left" else 1,
+                    0 if edge == "left" else 2,
+                ),
+                unit(2, "Base", 1, 6, 6),
+            ]
+            direction = 3 if edge == "left" else 1
+            first = [
+                8 if edge == "left" else 15,
+                action_type,
+                direction,
+                0,
+                0,
+                direction,
+                1,
+                0,
+            ]
+            second = [
+                6 if edge == "left" else 17,
+                1,
+                1 if edge == "left" else 3,
+                0,
+                0,
+                0,
+                0,
+                0,
+            ]
+            yield (
+                f"edge_{edge}_{'move' if action_type == 1 else 'produce'}_reservation",
+                state(units, resources=(20, 5)),
+                [[first, second], []],
+                12,
+            )
+    yield (
+        "unaffordable_production_wait_duration",
+        state([unit(0, "Worker", 0, 1, 1), unit(1, "Base", 1, 6, 6)], resources=(0, 5)),
+        [[[9, 4, 0, 0, 0, 1, 1, 0]], []],
+        201,
+    )
+    yield (
+        "unaffordable_production_filters_following_move",
+        state(
+            [
+                unit(0, "Worker", 0, 1, 1),
+                unit(1, "Worker", 0, 4, 1),
+                unit(2, "Base", 1, 6, 6),
+            ],
+            resources=(0, 5),
+        ),
+        [[[9, 4, 0, 0, 0, 1, 1, 0], [12, 1, 1, 0, 0, 0, 0, 0]], []],
+        201,
+    )
     yield (
         "illegal_base_attack_duration",
         state([unit(0, "Base", 0, 1, 1), unit(1, "Worker", 1, 2, 1)]),

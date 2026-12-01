@@ -206,7 +206,7 @@ pub struct Game {
 
 #[derive(Default, Clone)]
 struct Usage {
-    positions: Vec<usize>,
+    positions: Vec<i32>,
     resources: [i32; 2],
 }
 impl Usage {
@@ -219,7 +219,12 @@ impl Usage {
     fn consistent(&self, other: &Self, game: &Game) -> bool {
         !self.positions.iter().any(|x| other.positions.contains(x))
             && (0..2).all(|p| {
-                self.resources[p] + other.resources[p] <= game.state.pgs.players[p].resources
+                // MicroRTS checks only players charged by the other usage.
+                // The direction of consistentWith matters during vector decoding.
+                let total = self.resources[p] + other.resources[p];
+                other.resources[p] == 0
+                    || total <= 0
+                    || total <= game.state.pgs.players[p].resources
             })
     }
 }
@@ -345,6 +350,13 @@ impl Game {
                 return Err("invalid assignment".into());
             }
             a.action.validate()?;
+            if a.action.kind == 1 || a.action.kind == 4 {
+                let unit = self.unit(a.id).unwrap();
+                let (x, y) = Self::adjacent(unit, a.action.parameter.unwrap());
+                if self.cell(x, y).is_none() {
+                    return Err("pending destination outside map".into());
+                }
+            }
             if self.unit(a.id).is_some_and(|u| u.player < 0) {
                 return Err("neutral units cannot receive actions".into());
             }
@@ -381,9 +393,10 @@ impl Game {
         let mut r = Usage::default();
         if a.kind == 1 || a.kind == 4 {
             let (x, y) = Self::adjacent(u, a.parameter.unwrap());
-            if let Some(pos) = self.cell(x, y) {
-                r.positions.push(pos);
-            }
+            // Reservation precedes issueSafe's physical legality checks. Java
+            // retains even out-of-board destinations as signed linear indices;
+            // left/right edge commands can alias another row's valid cell.
+            r.positions.push(x + y * self.state.pgs.width as i32);
         }
         if a.kind == 4 && u.player >= 0 {
             r.resources[u.player as usize] = a.unit_type.unwrap().cost();
@@ -545,6 +558,7 @@ impl Game {
                 *value &= 255;
             }
             for pos in self.reserved().positions {
+                let pos = pos as usize;
                 for f in 0..5 {
                     planes[f * cells + pos] = 0;
                 }
@@ -863,6 +877,18 @@ mod tests {
             .is_err()
         );
         assert_eq!(g, before);
+    }
+    #[test]
+    fn resource_consistency_preserves_java_call_direction() {
+        let mut g = game(vec![]);
+        g.state.pgs.players[0].resources = 0;
+        let requested = Usage {
+            resources: [10, 0],
+            ..Usage::default()
+        };
+        let empty = Usage::default();
+        assert!(requested.consistent(&empty, &g));
+        assert!(!empty.consistent(&requested, &g));
     }
     #[test]
     fn fine_tuned_table_uses_actor_specific_illegal_action_duration() {
